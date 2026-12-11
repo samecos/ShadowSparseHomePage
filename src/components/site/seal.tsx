@@ -25,8 +25,8 @@ export function SealFilter() {
   return (
     <svg aria-hidden="true" className={styles.filterDef} focusable="false" height="0" width="0">
       <filter id="seal-edge" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence baseFrequency="0.11" numOctaves="3" result="noise" type="fractalNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" />
+        <feTurbulence baseFrequency="0.14" numOctaves="3" result="noise" type="fractalNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.05" />
       </filter>
     </svg>
   );

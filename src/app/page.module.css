@@ -10,8 +10,7 @@
   align-items: end;
   column-gap: 72px;
   row-gap: 48px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 12px;
 }
 
 .heroMain {
@@ -31,7 +30,7 @@
   font-weight: 300;
   letter-spacing: 0.14em;
   line-height: 1.5;
-  text-shadow: 0 0 28px rgba(246, 247, 248, 0.7);
+  text-shadow: 0 0 28px rgba(245, 246, 245, 0.8);
 }
 
 .heroTitle em {
@@ -49,14 +48,14 @@
 }
 
 .heroSignText {
-  padding-top: 0.5em;
+  padding-top: 0.4em;
   writing-mode: vertical-rl;
-  color: var(--ink-soft);
+  color: rgba(25, 29, 34, 0.78);
   font-family: var(--font-display);
   font-size: 12px;
-  letter-spacing: 0.5em;
+  letter-spacing: 0.34em;
   line-height: 1;
-  text-shadow: 0 0 12px rgba(246, 247, 248, 0.8);
+  text-shadow: 0 0 16px rgba(245, 246, 245, 0.92);
 }
 
 .heroIntro {
@@ -67,6 +66,7 @@
 
 .heroEyebrow {
   margin: 0 0 22px;
+  color: rgba(70, 78, 87, 0.86);
 }
 
 .heroLead {
@@ -81,7 +81,7 @@
   flex-wrap: wrap;
   gap: 22px;
   margin-top: 26px;
-  color: var(--ink-faint);
+  color: rgba(70, 78, 87, 0.84);
   font-size: 11px;
   letter-spacing: 0.1em;
 }
@@ -140,18 +140,18 @@
   border-bottom: 0;
 }
 
-/* 宋刻本的文武边：外粗内细两道线，栏内用乌丝栏分列 */
+/* 宋刻本的文武边：外粗内细两道淡墨线，栏内用乌丝栏分列 */
 .indexFrame {
   position: relative;
   margin-top: 24px;
   padding: 4px;
-  border: 1.5px solid rgba(25, 29, 34, 0.5);
+  border: 1.5px solid rgba(25, 29, 34, 0.3);
 }
 
 .indexFrame::before {
   position: absolute;
   inset: 3px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(25, 29, 34, 0.13);
   content: '';
   pointer-events: none;
 }
@@ -160,7 +160,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) 150px 56px;
+  grid-template-columns: 72px minmax(0, 1fr) 136px 54px;
   align-items: stretch;
   border-bottom: 1px solid var(--line);
   animation: reveal 0.7s var(--ease) both;
@@ -233,8 +233,12 @@
 }
 
 .indexBody {
+  display: grid;
+  grid-template-columns: minmax(168px, 224px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 28px;
   min-width: 0;
-  padding: 26px 30px;
+  padding: 25px 30px;
 }
 
 .indexTitle {
@@ -243,7 +247,7 @@
   max-width: 100%;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 400;
   line-height: 1.25;
   text-wrap: balance;
@@ -268,11 +272,11 @@
 }
 
 .indexDesc {
-  max-width: 48ch;
-  margin: 7px 0 0;
+  max-width: 54ch;
+  margin: 0;
   color: var(--ink-faint);
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .indexMeta {
@@ -313,7 +317,7 @@
   align-content: start;
   gap: 14px;
   padding-top: 18px;
-  border-top: 1.5px solid rgba(25, 29, 34, 0.42);
+  border-top: 1.5px solid rgba(25, 29, 34, 0.3);
   animation: reveal 0.7s var(--ease) both;
 }
 
@@ -434,6 +438,11 @@
 
   .heroFacts {
     gap: 32px;
+  }
+
+  .indexBody {
+    grid-template-columns: 1fr;
+    gap: 7px;
   }
 
   .recentGrid {

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowUpRight, CloseIcon, PlusIcon } from '@/components/icons';
+import { PageBackdrop } from '@/components/site/page-backdrop';
 import { formatDate } from '@/lib/format';
 import { datesBetween } from '@/lib/travel';
 import type { Trip } from '@/lib/types';
@@ -101,6 +102,7 @@ export function TravelExperience({
   return (
     <>
       <header className={`${styles.header} reveal`}>
+        <PageBackdrop src="/photos/photo-08.png" position="center 46%" />
         <div>
           <p className="eyebrow">06 · Travel planner</p>
           <h1 className="page-title">旅行</h1>
@@ -111,7 +113,13 @@ export function TravelExperience({
         <aside className={styles.headerAside}>
           <strong>{initialAdmin ? '规划优先' : '旅行记忆'}</strong>
           <span>{initialAdmin ? '准备中与进行中的内容仅站长和 HERMES 可见。' : '这里只展示已经完成并主动公开的旅行。'}</span>
-          <span>{trips.length} 段旅程 · {groups.planning.length} 段准备中</span>
+          <span>
+            {initialAdmin
+              ? `${trips.length} 段旅程 · ${groups.planning.length} 段准备中`
+              : trips.length > 0
+                ? `${trips.length} 段公开旅程`
+                : '行前整理中'}
+          </span>
         </aside>
       </header>
 
@@ -173,55 +181,64 @@ export function TravelExperience({
       ) : null}
 
       <section className={`${styles.listSection} reveal reveal-delay-1`}>
-        <div className={styles.sectionHead}>
-          <div>
-            <p className="eyebrow">Your journeys</p>
-            <h2>旅行索引</h2>
-          </div>
-          <span className={styles.sectionMeta}>{trips.length} ENTRIES</span>
-        </div>
-
         {trips.length === 0 ? (
-          <div className={styles.empty}>还没有公开的旅行记忆。</div>
-        ) : (
-          <div className={styles.groups}>
-            {(['active', 'planning', 'completed', 'archived'] as const).map((group) => {
-              const items = groups[group];
-              if (items.length === 0) return null;
-              return (
-                <section className={styles.group} key={group}>
-                  <div className={styles.groupLabel}>
-                    <span>{statusLabel(group)}</span>
-                    <span>{String(items.length).padStart(2, '0')}</span>
-                  </div>
-                  <div className={styles.tripList}>
-                    {items.map((trip) => (
-                      <Link className={styles.tripRow} href={`/travel/${trip.slug}`} key={trip.id}>
-                        <span className={styles.tripIndex}>{String(trips.indexOf(trip) + 1).padStart(2, '0')}</span>
-                        <span className={styles.tripBody}>
-                          <span className={styles.tripTitle}>{trip.title}</span>
-                          <span className={styles.tripSummary}>{trip.summary || '还没有写下说明。'}</span>
-                          <span className={styles.tripMeta}>
-                            {trip.destinations.length > 0 ? trip.destinations.join(' · ') : '目的地待定'}
-                            {' · '}
-                            {formatDate(trip.startDate)} — {formatDate(trip.endDate)}
-                          </span>
-                        </span>
-                        <span className={styles.tripStats}>
-                          <span>{datesBetween(trip.startDate, trip.endDate).length} 天</span>
-                          <span>{trip.days.reduce((total, day) => total + day.items.length, 0)} 个安排</span>
-                        </span>
-                        <span className={styles.tripCover}>
-                          <img src={coverUrl(trip)} alt="" loading="lazy" />
-                        </span>
-                        <span className={styles.tripArrow}><ArrowUpRight size={19} /></span>
-                      </Link>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
+          <div className={styles.emptyBox}>
+            <p className="eyebrow">Journeys</p>
+            <p className={styles.empty}>还没有公开的旅行记忆。</p>
+            <p className={styles.emptySub}>出发前的行程仍在整理中，也可以先去地图里看已经落下的片段。</p>
+            <Link className="btn btn--small" href="/map">
+              去地图故事看看
+              <ArrowUpRight size={13} />
+            </Link>
           </div>
+        ) : (
+          <>
+            <div className={styles.sectionHead}>
+              <div>
+                <p className="eyebrow">Your journeys</p>
+                <h2>旅行索引</h2>
+              </div>
+              <span className={styles.sectionMeta}>{trips.length} ENTRIES</span>
+            </div>
+            <div className={styles.groups}>
+              {(['active', 'planning', 'completed', 'archived'] as const).map((group) => {
+                const items = groups[group];
+                if (items.length === 0) return null;
+                return (
+                  <section className={styles.group} key={group}>
+                    <div className={styles.groupLabel}>
+                      <span>{statusLabel(group)}</span>
+                      <span>{String(items.length).padStart(2, '0')}</span>
+                    </div>
+                    <div className={styles.tripList}>
+                      {items.map((trip) => (
+                        <Link className={styles.tripRow} href={`/travel/${trip.slug}`} key={trip.id}>
+                          <span className={styles.tripIndex}>{String(trips.indexOf(trip) + 1).padStart(2, '0')}</span>
+                          <span className={styles.tripBody}>
+                            <span className={styles.tripTitle}>{trip.title}</span>
+                            <span className={styles.tripSummary}>{trip.summary || '还没有写下说明。'}</span>
+                            <span className={styles.tripMeta}>
+                              {trip.destinations.length > 0 ? trip.destinations.join(' · ') : '目的地待定'}
+                              {' · '}
+                              {formatDate(trip.startDate)} — {formatDate(trip.endDate)}
+                            </span>
+                          </span>
+                          <span className={styles.tripStats}>
+                            <span>{datesBetween(trip.startDate, trip.endDate).length} 天</span>
+                            <span>{trip.days.reduce((total, day) => total + day.items.length, 0)} 个安排</span>
+                          </span>
+                          <span className={styles.tripCover}>
+                            <img src={coverUrl(trip)} alt="" loading="lazy" />
+                          </span>
+                          <span className={styles.tripArrow}><ArrowUpRight size={19} /></span>
+                        </Link>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+          </>
         )}
       </section>
     </>

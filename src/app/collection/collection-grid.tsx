@@ -124,19 +124,6 @@ export function CollectionGrid({ items }: { items: Collectible[] }) {
 
   return (
     <>
-      <div className={`${styles.agentPanel} ${styles.agentPanelSection}`}>
-        <div className={styles.agentPanelTop}>
-          <span className={styles.agentPanelTitle}>HERMES · CURATOR MODE</span>
-          <a className="btn btn--small" href="/collection/hermes">
-            API / MCP / SKILL
-            <ArrowUpRight size={13} />
-          </a>
-        </div>
-        <p>
-          所有内容先进入收件箱，由 HERMES 去重、摘要、打标签，再决定是否精选。你也可以随时手动调整。
-        </p>
-      </div>
-
       <div className={styles.toolbar}>
         <div className={styles.filters}>
           {filters.map((filter) => (

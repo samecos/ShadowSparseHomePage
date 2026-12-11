@@ -43,30 +43,27 @@
   flex-wrap: wrap;
 }
 
-.tabs {
+.tabs,
+.dimensionTabs {
   display: inline-flex;
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
-}
-
-.dimensionTabs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+  border-radius: var(--radius-s);
+  background: rgba(250, 251, 250, 0.62);
+  backdrop-filter: blur(8px);
 }
 
 .tab {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 32px;
-  padding: 0 14px;
-  border-radius: 999px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 2px;
   color: var(--ink-soft);
   font-size: 12.5px;
+  letter-spacing: 0.03em;
   line-height: 1;
   transition:
     background 0.25s var(--ease),
@@ -97,21 +94,27 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 2px;
-  border-bottom: 1px solid var(--line-strong);
-  color: var(--ink-faint);
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: rgba(250, 251, 250, 0.64);
+  backdrop-filter: blur(8px);
+  color: var(--ink-soft);
   transition:
     border-color 0.3s var(--ease),
+    background 0.3s var(--ease),
     color 0.3s var(--ease);
 }
 
 .search:focus-within {
-  border-bottom-color: var(--accent);
-  color: var(--ink-soft);
+  border-color: var(--accent);
+  background: rgba(250, 251, 250, 0.92);
+  color: var(--ink);
 }
 
 .search input {
-  width: 170px;
+  width: 176px;
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -123,7 +126,8 @@
 }
 
 .search input::placeholder {
-  color: rgba(139, 147, 156, 0.75);
+  color: var(--ink-faint);
+  opacity: 0.9;
 }
 
 .adminActions {
@@ -300,9 +304,9 @@
   top: var(--header-height);
   z-index: 6;
   margin: 0;
-  padding: 18px 2px 10px;
+  padding: 20px 2px 10px;
   border-bottom: 1px solid var(--line);
-  background: rgba(246, 247, 248, 0.88);
+  background: rgba(245, 246, 245, 0.88);
   backdrop-filter: blur(10px);
   color: var(--ink-soft);
   font-family: var(--font-display);
@@ -313,8 +317,9 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--tile, 132px), 1fr));
-  gap: 3px;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile, 210px), 1fr));
+  gap: 5px;
+  margin-top: 8px;
 }
 
 .tile {

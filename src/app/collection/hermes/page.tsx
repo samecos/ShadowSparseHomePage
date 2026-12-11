@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckIcon } from '@/components/icons';
+import { PageBackdrop } from '@/components/site/page-backdrop';
 import { createHomepageManifest } from '@/lib/manifest';
 import { readCollection } from '@/lib/storage';
 import type { Collectible } from '@/lib/types';
@@ -66,35 +67,38 @@ export default async function HermesPage() {
   return (
     <main className="main">
       <div className="shell">
-        <Link className={styles.back} href="/collection">
-          <ArrowRight size={13} />
-          返回有趣的搜集
-        </Link>
+        <div className={`${styles.heroWrap} reveal`}>
+          <PageBackdrop src="/photos/photo-12.png" position="center 40%" />
+          <Link className={styles.back} href="/collection">
+            <ArrowRight size={13} />
+            返回有趣的搜集
+          </Link>
 
-        <header className={`${styles.hero} reveal`}>
-          <div>
-            <p className="eyebrow">Agent workspace</p>
-            <h1 className="page-title">HERMES 工作台</h1>
-            <p className="page-intro">
-              这一块完全交给个人 Agent：HERMES 可以通过 HTTP API 写入、通过 MCP
-              调用工具；仓库里的 SKILL 则告诉机器人这些接口分别怎么用。
-            </p>
-          </div>
-          <aside className={styles.heroStatus}>
-            <div className={styles.heroStatusItem}>
-              <span>Agent 收藏</span>
-              <strong>{hermesCount}</strong>
+          <header className={styles.hero}>
+            <div>
+              <p className="eyebrow">Agent workspace</p>
+              <h1 className="page-title">HERMES 工作台</h1>
+              <p className="page-intro">
+                这一块完全交给个人 Agent：HERMES 可以通过 HTTP API 写入、通过 MCP
+                调用工具；仓库里的 SKILL 则告诉机器人这些接口分别怎么用。
+              </p>
             </div>
-            <div className={styles.heroStatusItem}>
-              <span>待整理</span>
-              <strong>{inboxCount}</strong>
-            </div>
-            <div className={styles.heroStatusItem}>
-              <span>Manifest</span>
-              <strong>v{manifest.version}</strong>
-            </div>
-          </aside>
-        </header>
+            <aside className={styles.heroStatus}>
+              <div className={styles.heroStatusItem}>
+                <span>Agent 收藏</span>
+                <strong>{hermesCount}</strong>
+              </div>
+              <div className={styles.heroStatusItem}>
+                <span>待整理</span>
+                <strong>{inboxCount}</strong>
+              </div>
+              <div className={styles.heroStatusItem}>
+                <span>Manifest</span>
+                <strong>v{manifest.version}</strong>
+              </div>
+            </aside>
+          </header>
+        </div>
 
         <section className={styles.capabilities}>
           <article className={styles.capability}>

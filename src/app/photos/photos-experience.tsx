@@ -26,9 +26,9 @@ type ViewId = 'library' | 'favorites' | 'trash';
 type Dimension = 'time' | 'people' | 'region';
 type BatchAction = 'favorite' | 'unfavorite' | 'trash' | 'restore' | 'purge';
 
-const TILE_MIN = 96;
-const TILE_MAX = 224;
-const TILE_STORAGE_KEY = 'photos-tile-size';
+const TILE_MIN = 120;
+const TILE_MAX = 280;
+const TILE_STORAGE_KEY = 'photos-tile-size-v2';
 
 const clampTile = (value: number) => Math.min(TILE_MAX, Math.max(TILE_MIN, value));
 
@@ -98,7 +98,7 @@ export function PhotosExperience({
   const [query, setQuery] = useState('');
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [tileSize, setTileSize] = useState(132);
+  const [tileSize, setTileSize] = useState(210);
   const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [lightboxList, setLightboxList] = useState<Photo[] | null>(null);
   const [dimension, setDimension] = useState<Dimension>('time');

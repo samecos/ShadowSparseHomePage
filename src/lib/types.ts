@@ -12,6 +12,14 @@ export interface Post {
   updatedAt: string;
 }
 
+export interface MapPhotoCredit {
+  artist?: string;
+  license?: string;
+  licenseUrl?: string;
+  page?: string;
+  source?: string;
+}
+
 export interface MapPhoto {
   id: string;
   url: string;
@@ -20,15 +28,43 @@ export interface MapPhoto {
   lng: number;
   width?: number;
   height?: number;
+  credit?: MapPhotoCredit;
+}
+
+export type MapStoryTier = 'gx' | 'border' | 'vn' | 'default';
+
+export interface MapStoryView {
+  zoom: number;
+  bearing: number;
+  pitch: number;
+}
+
+export interface MapStoryCrossBorder {
+  title: string;
+  items: string[];
+  sources?: Array<{ label: string; url: string }>;
 }
 
 export interface MapStory {
   id: string;
   title: string;
+  subtitle?: string;
   note: string;
   date: string;
   locationName: string;
+  lat?: number;
+  lng?: number;
   tags: string[];
+  collection?: string;
+  order?: number;
+  tier?: MapStoryTier;
+  level?: 1 | 2 | 3;
+  view?: MapStoryView;
+  coordNote?: string;
+  highlights?: string[];
+  food?: string[];
+  tips?: string[];
+  crossBorder?: MapStoryCrossBorder;
   photos: MapPhoto[];
   createdAt: string;
   updatedAt: string;

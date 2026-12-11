@@ -10,15 +10,20 @@
 }
 
 .exiting {
-  animation: curtainLift 0.72s var(--ease) forwards;
+  animation: mistDissolve 0.78s var(--ease) forwards;
+  pointer-events: none;
 }
 
-@keyframes curtainLift {
+@keyframes mistDissolve {
   from {
-    transform: translateY(0);
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
   }
   to {
-    transform: translateY(-101%);
+    opacity: 0;
+    transform: scale(1.02);
+    filter: blur(5px);
   }
 }
 
@@ -26,7 +31,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 44px;
+  gap: 40px;
   padding: 0 24px;
   text-align: center;
 }
@@ -38,15 +43,17 @@
 .seal {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  width: 96px;
-  height: 96px;
+  width: 92px;
+  height: 92px;
   padding: 10px;
+  border: 2.5px solid var(--seal);
   color: var(--paper);
   background: var(--seal);
-  border-radius: 4px;
+  border-radius: 3px;
   box-shadow: inset 0 0 0 2px var(--paper);
+  opacity: 0.94;
   filter: url(#seal-rough);
-  animation: sealStamp 0.55s var(--ease) 0.28s both;
+  animation: sealStamp 0.55s var(--ease) 0.2s both;
 }
 
 .sealChar {
@@ -54,7 +61,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 600;
   line-height: 1;
 }
@@ -62,23 +69,24 @@
 @keyframes sealStamp {
   from {
     opacity: 0;
-    transform: scale(1.3) rotate(-6deg);
+    transform: scale(1.26) rotate(-5deg);
   }
   55% {
-    opacity: 1;
-    transform: scale(0.98) rotate(-3.5deg);
+    opacity: 0.94;
+    transform: scale(0.98) rotate(-3deg);
   }
   to {
-    opacity: 1;
-    transform: scale(1) rotate(-3deg);
+    opacity: 0.94;
+    transform: scale(1) rotate(-2.5deg);
   }
 }
 
 .poem {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(26px, 4.6vw, 46px);
-  letter-spacing: 0.1em;
+  font-size: clamp(24px, 4.2vw, 42px);
+  font-weight: 300;
+  letter-spacing: 0.12em;
   color: var(--ink);
 }
 
@@ -86,6 +94,12 @@
   display: inline-block;
   opacity: 0;
   animation: charIn 0.6s var(--ease) both;
+}
+
+.punct {
+  width: 0.65em;
+  margin-right: 0.15em;
+  text-align: left;
 }
 
 @keyframes charIn {

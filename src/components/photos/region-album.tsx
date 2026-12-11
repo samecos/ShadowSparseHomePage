@@ -2,24 +2,13 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import type { CSSProperties } from 'react';
+import type { Map as MapLibreMap, Marker } from 'maplibre-gl';
+import { createBaseMapStyle, escapeHtml, loadMapLibre, prefersReducedMotion } from '@/lib/map3d';
 import { site } from '@/lib/site';
 import type { Photo } from '@/lib/types';
 import styles from './region-album.module.css';
 
 type GeotaggedPhoto = Photo & { lat: number; lng: number };
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => {
-    const map: Record<string, string> = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#039;'
-    };
-    return map[character] ?? character;
-  });
-}
 
 interface CityGroup {
   key: string;
@@ -35,6 +24,11 @@ export function RegionAlbum({
   onOpenPhoto: (photoId: string, list: Photo[]) => void;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const onOpenPhotoRef = useRef(onOpenPhoto);
+
+  useEffect(() => {
+    onOpenPhotoRef.current = onOpenPhoto;
+  }, [onOpenPhoto]);
 
   const geotagged = useMemo(
     () =>
@@ -62,49 +56,72 @@ export function RegionAlbum({
 
   useEffect(() => {
     let cancelled = false;
-    let map: import('leaflet').Map | null = null;
+    let map: MapLibreMap | null = null;
+    const markers: Marker[] = [];
 
     async function initialize() {
-      const L = await import('leaflet');
+      const maplibregl = await loadMapLibre();
       if (cancelled || containerRef.current === null) return;
-      map = L.map(containerRef.current, {
-        center: [...site.map.center] as [number, number],
+
+      map = new maplibregl.Map({
+        container: containerRef.current,
+        style: createBaseMapStyle(site.map.defaultLayer, { terrain3d: true }),
+        center: [site.map.center[1], site.map.center[0]],
         zoom: 4,
         minZoom: site.map.minZoom,
         maxZoom: site.map.maxZoom,
-        worldCopyJump: true
+        maxPitch: 68,
+        pitch: 42,
+        attributionControl: false
       });
-      const layer =
-        site.map.layers.find((item) => item.id === site.map.defaultLayer) ?? site.map.layers[0];
-      L.tileLayer(layer.tileUrl, {
-        attribution: layer.attribution,
-        tileSize: 512,
-        zoomOffset: -1,
-        maxZoom: site.map.maxZoom
-      }).addTo(map);
 
-      geotagged.forEach((photo) => {
-        const icon = L.divIcon({
-          className: styles.marker,
-          html: `<div class="${styles.markerInner}"><img src="${escapeHtml(photo.url)}" alt="" /></div>`,
-          iconSize: [44, 44],
-          iconAnchor: [22, 22]
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left');
+      map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+
+      map.on('load', () => {
+        if (cancelled || !map) return;
+
+        geotagged.forEach((photo) => {
+          const el = document.createElement('div');
+          el.className = styles.marker;
+          el.innerHTML = `<div class="${styles.markerInner}"><img src="${escapeHtml(photo.url)}" alt="" /></div>`;
+          el.addEventListener('click', (event) => {
+            event.stopPropagation();
+            onOpenPhotoRef.current(photo.id, geotagged);
+          });
+          const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+            .setLngLat([photo.lng, photo.lat])
+            .addTo(map!);
+          markers.push(marker);
         });
-        L.marker([photo.lat, photo.lng], { icon })
-          .addTo(map!)
-          .on('click', () => onOpenPhoto(photo.id, geotagged));
-      });
 
-      if (geotagged.length > 0) {
-        map.fitBounds(
-          L.latLngBounds(geotagged.map((photo) => [photo.lat, photo.lng] as [number, number])).pad(0.2)
-        );
-      }
+        if (geotagged.length > 1) {
+          const bounds = new maplibregl.LngLatBounds(
+            [geotagged[0].lng, geotagged[0].lat],
+            [geotagged[0].lng, geotagged[0].lat]
+          );
+          for (const photo of geotagged) bounds.extend([photo.lng, photo.lat]);
+          map.fitBounds(bounds, {
+            padding: 56,
+            maxZoom: 13,
+            pitch: 42,
+            duration: prefersReducedMotion() ? 0 : 700
+          });
+        } else if (geotagged.length === 1) {
+          map.flyTo({
+            center: [geotagged[0].lng, geotagged[0].lat],
+            zoom: 12.5,
+            pitch: 44,
+            duration: prefersReducedMotion() ? 0 : 700
+          });
+        }
+      });
     }
 
     initialize();
     return () => {
       cancelled = true;
+      markers.forEach((marker) => marker.remove());
       map?.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,7 +133,7 @@ export function RegionAlbum({
 
   return (
     <div className={styles.regionAlbum}>
-      <div ref={containerRef} className={styles.map} aria-label="照片地图" />
+      <div ref={containerRef} className={styles.map} aria-label="照片三维地图" />
       {groups.map((group) => (
         <section key={group.key} className={styles.cityGroup}>
           <h2 className={styles.cityHead}>

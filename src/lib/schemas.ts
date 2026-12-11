@@ -20,6 +20,14 @@ export const postPatchSchema = z.object({
   pinned: z.boolean().optional()
 });
 
+const mapPhotoCreditSchema = z.object({
+  artist: trimmed.max(120).optional(),
+  license: trimmed.max(80).optional(),
+  licenseUrl: z.union([z.string().trim().url(), z.literal('')]).optional().transform((v) => (v ? v : undefined)),
+  page: z.union([z.string().trim().url(), z.literal('')]).optional().transform((v) => (v ? v : undefined)),
+  source: trimmed.max(80).optional()
+});
+
 export const mapPhotoSchema = z.object({
   id: z.string().trim().min(1),
   url: z.string().trim().min(1),
@@ -27,33 +35,98 @@ export const mapPhotoSchema = z.object({
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
   width: z.number().positive().optional(),
-  height: z.number().positive().optional()
+  height: z.number().positive().optional(),
+  credit: mapPhotoCreditSchema.optional()
 });
 
-export const mapStoryCreateSchema = z.object({
+const mapStoryViewSchema = z.object({
+  zoom: z.number().min(1).max(20),
+  bearing: z.number().min(-360).max(360),
+  pitch: z.number().min(0).max(75)
+});
+
+const mapStoryCrossBorderSchema = z.object({
   title: trimmed.min(1).max(80),
-  note: trimmed.max(2000).optional().default(''),
-  date: trimmed.min(4).max(30),
-  locationName: trimmed.max(80).optional().default(''),
-  tags: z.array(z.string().trim().min(1).max(24)).max(12).optional().default([]),
-  photos: z.array(mapPhotoSchema).min(1).max(24)
-});
-
-export const mapStoryPatchSchema = z.object({
-  title: trimmed.min(1).max(80).optional(),
-  note: trimmed.max(2000).optional(),
-  date: trimmed.min(4).max(30).optional(),
-  locationName: trimmed.max(80).optional(),
-  tags: z.array(z.string().trim().min(1).max(24)).max(12).optional(),
-  photos: z.array(mapPhotoSchema).min(1).max(24).optional(),
-  photo: z
-    .object({
-      id: z.string().trim().min(1),
-      lat: z.number().min(-90).max(90),
-      lng: z.number().min(-180).max(180)
-    })
+  items: z.array(trimmed.min(1).max(600)).max(20),
+  sources: z
+    .array(
+      z.object({
+        label: trimmed.min(1).max(160),
+        url: z.string().trim().url()
+      })
+    )
+    .max(12)
     .optional()
 });
+
+const mapStoryTierSchema = z.enum(['gx', 'border', 'vn', 'default']);
+const mapStoryLevelSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+
+export const mapStoryCreateSchema = z
+  .object({
+    title: trimmed.min(1).max(80),
+    subtitle: trimmed.max(80).optional(),
+    note: trimmed.max(2000).optional().default(''),
+    date: trimmed.min(4).max(30),
+    locationName: trimmed.max(80).optional().default(''),
+    lat: z.number().min(-90).max(90).optional(),
+    lng: z.number().min(-180).max(180).optional(),
+    tags: z.array(z.string().trim().min(1).max(24)).max(12).optional().default([]),
+    collection: trimmed.max(80).optional(),
+    order: z.number().int().min(1).max(999).optional(),
+    tier: mapStoryTierSchema.optional(),
+    level: mapStoryLevelSchema.optional(),
+    view: mapStoryViewSchema.optional(),
+    coordNote: trimmed.max(240).optional(),
+    highlights: z.array(trimmed.min(1).max(240)).max(20).optional(),
+    food: z.array(trimmed.min(1).max(120)).max(20).optional(),
+    tips: z.array(trimmed.min(1).max(400)).max(20).optional(),
+    crossBorder: mapStoryCrossBorderSchema.optional(),
+    photos: z.array(mapPhotoSchema).max(24).optional().default([])
+  })
+  .refine(
+    (data) => {
+      const hasLat = typeof data.lat === 'number';
+      const hasLng = typeof data.lng === 'number';
+      if (hasLat !== hasLng) return false;
+      return data.photos.length > 0 || (hasLat && hasLng);
+    },
+    { message: '需要至少一张照片或成对的 lat/lng 坐标。', path: ['photos'] }
+  );
+
+export const mapStoryPatchSchema = z
+  .object({
+    title: trimmed.min(1).max(80).optional(),
+    subtitle: trimmed.max(80).nullable().optional(),
+    note: trimmed.max(2000).optional(),
+    date: trimmed.min(4).max(30).optional(),
+    locationName: trimmed.max(80).optional(),
+    lat: z.number().min(-90).max(90).optional(),
+    lng: z.number().min(-180).max(180).optional(),
+    tags: z.array(z.string().trim().min(1).max(24)).max(12).optional(),
+    collection: trimmed.max(80).nullable().optional(),
+    order: z.number().int().min(1).max(999).nullable().optional(),
+    tier: mapStoryTierSchema.nullable().optional(),
+    level: mapStoryLevelSchema.nullable().optional(),
+    view: mapStoryViewSchema.nullable().optional(),
+    coordNote: trimmed.max(240).nullable().optional(),
+    highlights: z.array(trimmed.min(1).max(240)).max(20).nullable().optional(),
+    food: z.array(trimmed.min(1).max(120)).max(20).nullable().optional(),
+    tips: z.array(trimmed.min(1).max(400)).max(20).nullable().optional(),
+    crossBorder: mapStoryCrossBorderSchema.nullable().optional(),
+    photos: z.array(mapPhotoSchema).max(24).optional(),
+    photo: z
+      .object({
+        id: z.string().trim().min(1),
+        lat: z.number().min(-90).max(90),
+        lng: z.number().min(-180).max(180)
+      })
+      .optional()
+  })
+  .refine(
+    (data) => (data.lat === undefined) === (data.lng === undefined),
+    { message: 'lat 和 lng 需要成对出现。', path: ['lat'] }
+  );
 
 const optionalUrl = z
   .union([z.string().trim().url(), z.literal('')])

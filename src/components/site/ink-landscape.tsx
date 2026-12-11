@@ -37,7 +37,7 @@ export function InkLandscape() {
       aria-hidden="true"
       className={styles.landscape}
       preserveAspectRatio="xMidYMax slice"
-      viewBox="0 0 2400 220"
+      viewBox="0 -48 2400 268"
     >
       <defs>
         {RIDGES.map((ridge) => (

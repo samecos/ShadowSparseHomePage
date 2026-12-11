@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
-import { ArrowUpRight } from '@/components/icons';
 import { InkLandscape } from './ink-landscape';
 import { Seal } from './seal';
 import styles from './site-footer.module.css';
@@ -53,13 +52,6 @@ export function SiteFooter() {
               Are.na
             </a>
           </div>
-        </div>
-
-        <div className={styles.buttons}>
-          <Link className="btn btn--small" href="/collection/hermes">
-            HERMES
-            <ArrowUpRight size={13} />
-          </Link>
         </div>
       </div>
 

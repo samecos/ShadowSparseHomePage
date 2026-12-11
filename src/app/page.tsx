@@ -41,7 +41,7 @@ export default async function HomePage() {
   const publicTrips = trips.filter(
     (trip) => trip.status === 'completed' && trip.visibility === 'public'
   );
-  const publicStories = byNewest(stories, (story) => story.date).slice(0, 1);
+  const publicStories = byNewest(stories, (story) => story.date);
   const publicCollections = byNewest(
     collectibles.filter((item) => item.status !== 'archived'),
     (item) => item.createdAt
@@ -49,7 +49,7 @@ export default async function HomePage() {
   const currentYear = new Date().getFullYear();
   const lunarYear = formatLunarYear(new Date());
   const latestPost = publicPosts.find((post) => firstImage(post.images)) ?? publicPosts[0];
-  const latestStory = publicStories[0];
+  const latestStory = publicStories.find((story) => story.photos.length > 0) ?? publicStories[0];
   const latestCollection =
     publicCollections.find((item) => item.image?.trim().length) ?? publicCollections[0];
   const latestPostImage = firstImage(latestPost?.images);
@@ -74,7 +74,7 @@ export default async function HomePage() {
       href: '/map',
       index: '03',
       title: '地图故事',
-      description: '把照片放回发生的地方。可以拖动照片的位置，也可以为一段记忆写下文字标注。',
+      description: '全球三维地形里的记忆与导览。可以倾俯旋转、自动巡航，也可以拖动照片并编辑每一站的文字与攻略。',
       count: `${stories.length} 段`
     },
     {
@@ -96,7 +96,7 @@ export default async function HomePage() {
       index: '06',
       title: '旅行',
       description: '从出发前的行程、清单和预订材料，到回来后的地图与记忆，安排一段属于自己的路。',
-      count: `${publicTrips.length} 段`
+      count: publicTrips.length > 0 ? `${publicTrips.length} 段` : '待启程'
     }
   ];
 
@@ -134,7 +134,7 @@ export default async function HomePage() {
           <div className={styles.heroFacts} aria-label="站点信息">
             <dl className={styles.fact}>
               <dt>Now</dt>
-              <dd>在做一个清爽的个人主页</dd>
+              <dd>整理日常、照片与路上的片段</dd>
             </dl>
             <dl className={styles.fact}>
               <dt>Principle</dt>
@@ -206,7 +206,9 @@ export default async function HomePage() {
 
             {latestPost ? (
               <Link className={styles.recentCard} href="/says">
-                <span className={styles.recentLabel}>日常说说</span>
+                <span className={styles.recentLabel}>
+                  日常说说{latestPost.mood ? ` · ${latestPost.mood}` : ''}
+                </span>
                 <span className={styles.recentArrow}>
                   <ArrowUpRight size={16} />
                 </span>
@@ -217,7 +219,9 @@ export default async function HomePage() {
                     alt={latestPostImage ? '最近一则说说的配图' : ''}
                   />
                 </span>
-                <h3 className={styles.recentTitle}>{latestPost.mood || '最近'}</h3>
+                <h3 className={styles.recentTitle}>
+                  {latestPost.location || (latestPost.mood ? `${latestPost.mood}日随记` : '日常片刻')}
+                </h3>
                 <p className={styles.recentText}>{latestPost.content}</p>
                 <span className={styles.recentTime}>{formatDate(latestPost.createdAt)}</span>
               </Link>

@@ -1,9 +1,9 @@
 :root {
-  --paper: #f6f7f8;
-  --paper-soft: #fbfcfc;
-  --paper-deep: #edf0f2;
+  --paper: #f5f6f5;
+  --paper-soft: #fafbfa;
+  --paper-deep: #ebeeed;
   --ink: #191d22;
-  --ink-soft: #4a525c;
+  --ink-soft: #464e57;
   --ink-faint: #666f79;
   --line: rgba(25, 29, 34, 0.08);
   --line-strong: rgba(25, 29, 34, 0.16);
@@ -13,9 +13,9 @@
   --seal: #9e3b2e;
   --night: #14181d;
   --danger: #a85a5a;
-  --radius-s: 8px;
-  --radius-m: 16px;
-  --radius-l: 24px;
+  --radius-s: 3px;
+  --radius-m: 8px;
+  --radius-l: 14px;
   --header-height: 68px;
   --shell: 1240px;
   --font-sans: "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
@@ -285,13 +285,14 @@ img {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 0 18px;
+  min-height: 38px;
+  padding: 0 16px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius-s);
+  background: rgba(250, 251, 250, 0.56);
   color: var(--ink-soft);
   font-size: 13px;
+  letter-spacing: 0.03em;
   line-height: 1;
   transition:
     border-color 0.25s var(--ease),
@@ -302,6 +303,7 @@ img {
 
 .btn:hover {
   border-color: var(--accent);
+  background: rgba(250, 251, 250, 0.88);
   color: var(--accent-deep);
   transform: translateY(-1px);
 }
@@ -319,8 +321,8 @@ img {
 }
 
 .btn--small {
-  min-height: 32px;
-  padding: 0 13px;
+  min-height: 30px;
+  padding: 0 12px;
   font-size: 12px;
 }
 
@@ -343,12 +345,14 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 28px;
-  padding: 0 11px;
+  min-height: 27px;
+  padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-s);
+  background: rgba(250, 251, 250, 0.42);
   color: var(--ink-faint);
   font-size: 12px;
+  letter-spacing: 0.03em;
   line-height: 1;
   transition:
     border-color 0.3s var(--ease),
@@ -358,6 +362,7 @@ img {
 
 .chip:hover:not(.chip--active) {
   border-color: var(--accent);
+  background: rgba(250, 251, 250, 0.78);
   color: var(--accent-deep);
 }
 

@@ -54,16 +54,40 @@
 {
   id: string
   title: string
+  subtitle?: string
   note: string
   date: string
   locationName: string
+  lat?: number
+  lng?: number
   tags: string[]
+  collection?: string            // 所属 3D 导览专题（如「桂南山海 · 中越跨境」）
+  order?: number                 // 专题内序号（从 1 开始）
+  tier?: 'gx' | 'border' | 'vn' | 'default'
+  level?: 1 | 2 | 3              // 推荐/核心度（影响 3D 图钉高度与星级）
+  view?: { zoom: number; bearing: number; pitch: number }
+  coordNote?: string
+  highlights?: string[]
+  food?: string[]
+  tips?: string[]
+  crossBorder?: {
+    title: string
+    items: string[]
+    sources?: Array<{ label: string; url: string }>
+  }
   photos: Array<{
     id: string
     url: string
     caption: string
     lat: number
     lng: number
+    credit?: {
+      artist?: string
+      license?: string
+      licenseUrl?: string
+      page?: string
+      source?: string
+    }
   }>
 }
 ```

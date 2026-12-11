@@ -10,20 +10,28 @@
 
 .map {
   height: 100%;
-  filter: saturate(0.72) contrast(0.98);
+}
+
+.map :global(.maplibregl-ctrl-group) {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-m);
+  background: rgba(248, 249, 248, 0.9);
+  box-shadow: 0 10px 26px rgba(40, 52, 60, 0.1);
+}
+
+.map :global(.maplibregl-ctrl-attrib) {
+  padding: 2px 6px;
+  background: rgba(250, 251, 250, 0.76);
+  color: var(--ink-faint);
+  font-size: 9px;
 }
 
 .marker {
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(25, 29, 34, 0.35);
-  border-radius: 50%;
-  background: rgba(246, 247, 248, 0.92);
-  color: var(--accent-deep);
-  box-shadow: 0 3px 14px rgba(25, 29, 34, 0.14);
-  transition:
-    transform 0.2s var(--ease),
-    background 0.2s var(--ease);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
 }
 
 .markerDraggable {
@@ -34,24 +42,65 @@
   cursor: grabbing;
 }
 
-.markerSelected {
-  background: var(--accent-deep);
-  transform: scale(1.18);
-  z-index: 500;
-}
-
-.markerSelected .markerInner {
-  color: #fff;
-}
-
 .markerInner {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(25, 29, 34, 0.35);
   border-radius: 50%;
+  background: rgba(248, 249, 248, 0.94);
+  color: var(--accent-deep);
+  box-shadow: 0 4px 14px rgba(25, 29, 34, 0.16);
   font-family: var(--font-display);
   font-size: 13px;
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.markerStem {
+  width: 2px;
+  height: 8px;
+  background: rgba(63, 88, 106, 0.75);
+}
+
+.markerSelected .markerInner {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+  color: #fff;
+  transform: scale(1.16);
+}
+
+.markerTip {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  width: max-content;
+  max-width: 170px;
+  padding: 3px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: var(--radius-s);
+  background: rgba(248, 249, 248, 0.94);
+  box-shadow: 0 6px 18px rgba(40, 52, 60, 0.12);
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(4px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.marker:hover .markerTip,
+.markerSelected .markerTip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .layerSwitch {
@@ -60,24 +109,26 @@
   top: 14px;
   left: 50%;
   display: inline-flex;
+  align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 999px;
-  background: rgba(248, 249, 250, 0.86);
-  box-shadow: 0 12px 30px rgba(49, 63, 72, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-m);
+  background: rgba(248, 249, 248, 0.88);
+  box-shadow: 0 12px 30px rgba(49, 63, 72, 0.09);
   backdrop-filter: blur(14px) saturate(1.2);
   transform: translateX(-50%);
 }
 
 .layerSwitch button {
-  min-width: 64px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  min-width: 52px;
+  padding: 6px 10px;
+  border-radius: 5px;
   color: var(--ink-faint);
   font-size: 11px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   line-height: 1;
+  white-space: nowrap;
   transition:
     color 0.25s var(--ease),
     background 0.25s var(--ease),
@@ -88,9 +139,16 @@
   color: var(--ink);
 }
 
+.layerDivider {
+  width: 1px;
+  height: 14px;
+  margin: 0 2px;
+  background: var(--line-strong);
+}
+
 .layerSwitch .layerSwitchActive {
   background: var(--accent-deep);
-  box-shadow: 0 6px 16px rgba(63, 88, 106, 0.24);
+  box-shadow: 0 6px 16px rgba(63, 88, 106, 0.22);
   color: #fff;
 }
 
@@ -102,12 +160,12 @@
   position: absolute;
   z-index: 850;
   right: 12px;
-  bottom: 12px;
+  bottom: 28px;
   margin: 0;
   padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 999px;
-  background: rgba(248, 249, 250, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: var(--radius-s);
+  background: rgba(248, 249, 248, 0.84);
   color: var(--ink-faint);
   font-size: 11px;
   backdrop-filter: blur(12px);
@@ -135,7 +193,7 @@
 
   .layerSwitch button {
     min-width: 0;
-    padding: 6px 10px;
+    padding: 6px 8px;
     font-size: 10px;
   }
 }

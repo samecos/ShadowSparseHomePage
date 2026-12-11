@@ -127,5 +127,1772 @@
     ],
     "createdAt": "2026-07-12T08:10:00.000Z",
     "updatedAt": "2026-09-11T05:46:49.287Z"
+  },
+  {
+    "id": "story_gn_beihai-laojie",
+    "title": "北海老街",
+    "subtitle": "珠海路骑楼街",
+    "note": "始建于 1883 年的珠海路骑楼老街，岭南骑楼与西洋山花并肩，是北海开埠百年的商埠记忆。",
+    "date": "2026-12-11",
+    "locationName": "北海",
+    "lat": 21.486,
+    "lng": 109.1122,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "北海"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 1,
+    "tier": "gx",
+    "level": 3,
+    "view": {
+      "zoom": 11.9,
+      "bearing": 170,
+      "pitch": 55
+    },
+    "highlights": [
+      "珠海路骑楼群：连排两三层的骑楼，墙面山花、窗楣各不相同",
+      "北海关旧址、大清邮政北海分局旧址等百年建筑",
+      "天主教堂与基督教堂",
+      "傍晚亮灯后的骑楼长街"
+    ],
+    "food": [
+      "虾饼（现炸现吃）",
+      "猪脚粉、鸡饭",
+      "糖水：桂圆红枣、清补凉",
+      "炒螺"
+    ],
+    "tips": [
+      "老街全长约 1.5 公里，步行 1–2 小时足够",
+      "傍晚华灯初上时拍照最好",
+      "距北海站约 4 公里，打车或公交都方便",
+      "街区免费开放（以景区公告为准）"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_beihai-laojie_1",
+        "url": "/photos/guinan/beihai-laojie_1.jpg",
+        "caption": "珠海路骑楼街景",
+        "lat": 21.486,
+        "lng": 109.1122,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Sevgonlernassau",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Beihai_Old_Town_View_1.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:59:00.000Z",
+    "updatedAt": "2026-12-11T08:59:00.000Z"
+  },
+  {
+    "id": "story_gn_beihai-yintan",
+    "title": "北海银滩",
+    "subtitle": "Silver Beach",
+    "note": "绵延数公里的石英砂海滩，沙粒细白如银，民间有\"天下第一滩\"之称。",
+    "date": "2026-12-11",
+    "locationName": "北海",
+    "lat": 21.408,
+    "lng": 109.1426,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "北海"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 2,
+    "tier": "gx",
+    "level": 3,
+    "view": {
+      "zoom": 11.9,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "银滩公园一带的弧形沙滩",
+      "沙滩排球、帆板、摩托艇等亲水项目",
+      "北部湾日落",
+      "退潮后的滩涂赶海"
+    ],
+    "food": [
+      "银滩周边海鲜大排档",
+      "侨港小吃（距此约 2 公里）",
+      "椰子冻、炒冰"
+    ],
+    "tips": [
+      "沙滩免费开放，部分游乐设施另行收费",
+      "夏季紫外线强，务必防晒",
+      "只在划定的安全水域游泳",
+      "最佳季节 4–11 月；距北海站约 10 公里"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_beihai-yintan_1",
+        "url": "/photos/guinan/beihai-yintan_1.jpg",
+        "caption": "银滩的沙滩与海浪",
+        "lat": 21.408,
+        "lng": 109.1426,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "史氏",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%B5%B7%E9%93%B6%E6%BB%A9%E8%83%9C%E6%99%AF_-_panoramio.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:58:00.000Z",
+    "updatedAt": "2026-12-11T08:58:00.000Z"
+  },
+  {
+    "id": "story_gn_guantouling",
+    "title": "冠头岭",
+    "subtitle": "冠头岭国家森林公园",
+    "note": "北海市区西端的山海岬角，登高可俯瞰北部湾，海蚀崖与灯塔是它的名片。",
+    "date": "2026-12-11",
+    "locationName": "北海",
+    "lat": 21.452,
+    "lng": 109.0498,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "北海"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 3,
+    "tier": "gx",
+    "level": 1,
+    "view": {
+      "zoom": 11.9,
+      "bearing": 40,
+      "pitch": 55
+    },
+    "highlights": [
+      "冠头岭国家森林公园的临海山脊",
+      "冠头岭灯塔",
+      "海蚀崖与礁石滩",
+      "日落观景"
+    ],
+    "food": [
+      "周边海鲜排档",
+      "北海早茶"
+    ],
+    "tips": [
+      "岭上道路弯曲，自驾或打车更省力",
+      "傍晚看日落最佳",
+      "礁石湿滑，不要下水"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_guantouling_1",
+        "url": "/photos/guinan/guantouling_1.jpg",
+        "caption": "冠头岭日落",
+        "lat": 21.452,
+        "lng": 109.0498,
+        "width": 500,
+        "height": 333,
+        "credit": {
+          "artist": "heiyo",
+          "license": "BY-SA",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "page": "https://www.flickr.com/photos/88718223@N00/12288594175",
+          "source": "Flickr"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:57:00.000Z",
+    "updatedAt": "2026-12-11T08:57:00.000Z"
+  },
+  {
+    "id": "story_gn_qiaogang",
+    "title": "侨港风情街",
+    "subtitle": "Qiaogang",
+    "note": "北海的\"越南侨乡\"：1978 年安置归侨形成的渔港小镇，如今是全城最热闹的觅食地。",
+    "date": "2026-12-11",
+    "locationName": "北海",
+    "lat": 21.4277,
+    "lng": 109.1206,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "北海"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 4,
+    "tier": "gx",
+    "level": 2,
+    "view": {
+      "zoom": 12.05,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "\"侨港风情街\"牌楼",
+      "渔港码头与归侨文化",
+      "越式骑楼与店铺招牌",
+      "入夜后的夜市"
+    ],
+    "food": [
+      "越南卷粉",
+      "鸡丝粉、牛腩粉",
+      "芋头西米露等糖水",
+      "炒螺、炒冰",
+      "蟹仔粉"
+    ],
+    "tips": [
+      "夜宵时段最热闹",
+      "距银滩约 2 公里，可与银滩同日安排",
+      "停车位紧张，建议步行或打车"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_qiaogang_1",
+        "url": "/photos/guinan/qiaogang_1.jpg",
+        "caption": "\"侨港风情街\"牌楼",
+        "lat": 21.4277,
+        "lng": 109.1206,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "热血小亮",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E5%B9%BF%E8%A5%BF%E5%A3%AE%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8C%BA%E5%8C%97%E6%B5%B7%E5%B8%82%E7%9A%84%E4%BE%A8%E6%B8%AF%E9%A3%8E%E6%83%85%E8%A1%97.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:56:00.000Z",
+    "updatedAt": "2026-12-11T08:56:00.000Z"
+  },
+  {
+    "id": "story_gn_jinhaiwan",
+    "title": "金海湾红树林",
+    "subtitle": "红树林生态旅游区",
+    "note": "银滩东侧的红树林湿地，潮起潮落间露出一片\"海上森林\"。",
+    "date": "2026-12-11",
+    "locationName": "北海",
+    "lat": 21.4151,
+    "lng": 109.1709,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "北海"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 5,
+    "tier": "gx",
+    "level": 2,
+    "view": {
+      "zoom": 12.05,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "coordNote": "图钉位置取自该景点实拍照片的地理标签附近最近的陆地点（OSM 无此景点节点）",
+    "highlights": [
+      "红树林栈道",
+      "招潮蟹、弹涂鱼等滩涂生物",
+      "候鸟与疍家渔排",
+      "潮间带风光"
+    ],
+    "food": [
+      "周边渔家菜、海鲜粥"
+    ],
+    "tips": [
+      "涨潮可乘船游红树林，退潮走栈道看滩涂（以景区安排为准）",
+      "夏季蚊虫多，带好驱蚊用品",
+      "距北海市区约 15 公里"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_jinhaiwan_1",
+        "url": "/photos/guinan/jinhaiwan_1.jpg",
+        "caption": "金海湾红树林湿地",
+        "lat": 21.4151,
+        "lng": 109.1709,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "landagent",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E6%A0%91%E6%9E%97_-_panoramio.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:55:00.000Z",
+    "updatedAt": "2026-12-11T08:55:00.000Z"
+  },
+  {
+    "id": "story_gn_hepu-museum",
+    "title": "合浦汉代文化博物馆",
+    "subtitle": "海上丝路始发港",
+    "note": "合浦是汉代海上丝绸之路的始发港之一，馆内陈列着大量合浦汉墓出土文物。",
+    "date": "2026-12-11",
+    "locationName": "北海 · 合浦",
+    "lat": 21.6457,
+    "lng": 109.1863,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "北海"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 6,
+    "tier": "gx",
+    "level": 2,
+    "view": {
+      "zoom": 11.69,
+      "bearing": 0,
+      "pitch": 53
+    },
+    "highlights": [
+      "羽纹铜凤灯（镇馆之宝）",
+      "波斯陶壶、罗马玻璃碗等海丝舶来品",
+      "合浦汉墓群",
+      "博物馆建筑与园林"
+    ],
+    "food": [
+      "合浦大月饼",
+      "海鸭蛋",
+      "廉州鱼丸"
+    ],
+    "tips": [
+      "参观需预约（以官方公告为准）",
+      "可与汉闾文化园、海丝首港串联",
+      "北海市区驾车约 40 分钟"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_hepu-museum_1",
+        "url": "/photos/guinan/hepu-museum_1.jpg",
+        "caption": "博物馆大门与馆名匾额",
+        "lat": 21.6457,
+        "lng": 109.1863,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Cangminzho",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E5%90%88%E6%B5%A6%E5%8E%BF%E5%8D%9A%E7%89%A9%E9%A6%86_3818.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:54:00.000Z",
+    "updatedAt": "2026-12-11T08:54:00.000Z"
+  },
+  {
+    "id": "story_gn_weizhou",
+    "title": "涠洲岛",
+    "subtitle": "Weizhou Island",
+    "note": "中国最年轻的火山岛，北部湾上的\"蓬莱\"：火山地质、天主教堂与渔港小镇同在一岛。",
+    "date": "2026-12-11",
+    "locationName": "北海",
+    "lat": 21.0403,
+    "lng": 109.1104,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "北海"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 7,
+    "tier": "gx",
+    "level": 3,
+    "view": {
+      "zoom": 11.47,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "鳄鱼山火山地质公园：火山口、海蚀崖与灯塔",
+      "盛塘天主教堂（1853 年始建）",
+      "滴水丹屏的红色崖壁",
+      "五彩滩日出",
+      "南湾街：海鲜市场与酒吧"
+    ],
+    "food": [
+      "南湾街自选海鲜加工：石斑鱼、皮皮虾、兰花蟹",
+      "香蕉猪、火山羊",
+      "糖水"
+    ],
+    "tips": [
+      "船票由北海新绎游船运营，提前 15 天每日 9:00 放票，普通舱约 150 元，航程 70–110 分钟",
+      "遇 8 级大风会批量取消，留出改签缓冲；台风季 6–10 月尤需留意",
+      "岛上交通以电动车、观光车、包车为主",
+      "最佳季节 3–6 月、9–12 月"
+    ],
+    "crossBorder": {
+      "title": "上岛交通",
+      "items": [
+        "唯一官方购票渠道为\"来游吧\"官网公众号与\"嗯噢哇\"小程序",
+        "大风取消公告在\"来游吧\"发布，退票免手续费"
+      ],
+      "sources": [
+        {
+          "label": "来游吧官方公告：8 级大风航班调整",
+          "url": "https://m.laiu8.cn/article/detail/id/1458"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_weizhou_1",
+        "url": "/photos/guinan/weizhou_1.jpg",
+        "caption": "鳄鱼山火山岩海岸",
+        "lat": 21.0403,
+        "lng": 109.1104,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Liuxingy",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%B6%A0%E6%B4%B2%E5%B2%9B%E9%B3%84%E9%B1%BC%E5%B1%B1%E6%97%81%E7%9A%84%E7%A4%81%E7%9F%B3%E5%92%8C%E6%B5%B7%E9%9D%A2_04.jpg",
+          "source": "Wikimedia Commons"
+        }
+      },
+      {
+        "id": "photo_gn_weizhou_2",
+        "url": "/photos/guinan/weizhou_2.jpg",
+        "caption": "鳄鱼山与涠洲灯塔",
+        "lat": 21.0403,
+        "lng": 109.1104,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Liuxingy",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%B6%A0%E6%B4%B2%E5%B2%9B%E9%B3%84%E9%B1%BC%E5%B1%B1%E5%92%8C%E7%81%AF%E5%A1%94.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:53:00.000Z",
+    "updatedAt": "2026-12-11T08:53:00.000Z"
+  },
+  {
+    "id": "story_gn_xieyang",
+    "title": "斜阳岛",
+    "subtitle": "Xieyang Island",
+    "note": "涠洲岛东南约 15 公里处的火山小岛，面积不足 2 平方公里，崖壁环抱着一个小渔港。",
+    "date": "2026-12-11",
+    "locationName": "北海",
+    "lat": 20.9108,
+    "lng": 109.2108,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "北海"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 8,
+    "tier": "gx",
+    "level": 1,
+    "view": {
+      "zoom": 12.27,
+      "bearing": 0,
+      "pitch": 57
+    },
+    "highlights": [
+      "火山岩海岸与海蚀崖",
+      "小渔港",
+      "海钓与观星",
+      "从涠洲岛南端远眺"
+    ],
+    "food": [
+      "渔家饭、海鲜粥"
+    ],
+    "tips": [
+      "没有固定客运航班，通常需包船或参加当地组织的登岛行程，出发前务必向当地确认",
+      "岛上设施少，带足饮水、药品和防晒用品",
+      "风浪大时无法登岛"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_xieyang_1",
+        "url": "/photos/guinan/xieyang_1.jpg",
+        "caption": "斜阳岛上的小渔港",
+        "lat": 20.9108,
+        "lng": 109.2108,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "chp13579753",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%96%9C%E9%98%B3%E5%B2%9B%E4%B8%8A%EF%BC%88%E6%A2%B5%E6%91%A9%E5%B1%B1%E4%BA%BA%E7%9A%84%E7%85%A7%E7%89%87%EF%BC%89_-_panoramio.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:52:00.000Z",
+    "updatedAt": "2026-12-11T08:52:00.000Z"
+  },
+  {
+    "id": "story_gn_qinzhou-laojie",
+    "title": "钦州老街",
+    "subtitle": "中山路 · 占鳌街",
+    "note": "钦江畔的骑楼老街区，中山路、占鳌街一带仍保留着老商埠的街巷肌理。",
+    "date": "2026-12-11",
+    "locationName": "钦州",
+    "lat": 21.9481,
+    "lng": 108.6187,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "钦州"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 9,
+    "tier": "gx",
+    "level": 2,
+    "view": {
+      "zoom": 11.86,
+      "bearing": 0,
+      "pitch": 53
+    },
+    "coordNote": "图钉位置取自 OSM 的\"占鳌坊\"节点（老街地标）",
+    "highlights": [
+      "骑楼建筑群",
+      "占鳌坊（老街地标）",
+      "钦州坭兴陶（国家级非遗）",
+      "刘永福旧居（三宣堂）"
+    ],
+    "food": [
+      "钦州猪脚粉",
+      "钦州大蚝",
+      "酸嘢",
+      "凉茶"
+    ],
+    "tips": [
+      "老街在钦南区中心，步行可达",
+      "坭兴陶适合做手信",
+      "钦州东站打车约 15 分钟"
+    ],
+    "photos": [],
+    "createdAt": "2026-12-11T08:51:00.000Z",
+    "updatedAt": "2026-12-11T08:51:00.000Z"
+  },
+  {
+    "id": "story_gn_bazhaigou",
+    "title": "八寨沟",
+    "subtitle": "贵台镇 · 垌利村",
+    "note": "钦北区贵台镇的峡谷秘境，溪、瀑、潭、林相映，是桂南少有人知的避暑徒步地。",
+    "date": "2026-12-11",
+    "locationName": "钦州 · 钦北",
+    "lat": 22.107,
+    "lng": 108.2587,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "钦州"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 10,
+    "tier": "gx",
+    "level": 1,
+    "view": {
+      "zoom": 11.4,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "coordNote": "坐标取自公开地图标注（地球在线）；OSM 无此景点节点，位置与\"大寺往贵台方向二十余公里\"的描述吻合",
+    "highlights": [
+      "溪谷栈道",
+      "瀑布与水潭",
+      "原始次生林",
+      "万寿谷徒步线"
+    ],
+    "food": [
+      "农家菜：竹筒饭、山野菜"
+    ],
+    "tips": [
+      "景区较大，徒步 3–5 小时，穿防滑鞋",
+      "雨后水量大更美，但路滑",
+      "距钦州市区约 50 公里，自驾更方便"
+    ],
+    "photos": [],
+    "createdAt": "2026-12-11T08:50:00.000Z",
+    "updatedAt": "2026-12-11T08:50:00.000Z"
+  },
+  {
+    "id": "story_gn_longmen",
+    "title": "龙门群岛 · 茅尾海",
+    "subtitle": "钦州湾",
+    "note": "茅尾海出海口处的群岛与蚝排，钦州湾里的一片\"海上田园\"。",
+    "date": "2026-12-11",
+    "locationName": "钦州",
+    "lat": 21.7459,
+    "lng": 108.5218,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "钦州"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 11,
+    "tier": "gx",
+    "level": 2,
+    "view": {
+      "zoom": 11.47,
+      "bearing": 0,
+      "pitch": 53
+    },
+    "highlights": [
+      "龙门岛",
+      "龙门大桥（跨海大桥，茅尾海出海口）",
+      "茅尾海大蚝养殖区的蚝排",
+      "红树林"
+    ],
+    "food": [
+      "钦州大蚝（炭烤、蒜蓉）",
+      "海鲜"
+    ],
+    "tips": [
+      "龙门大桥是观景拍照的好位置",
+      "茅尾海是钦州大蚝主产区，秋冬蚝最肥美",
+      "邻近钦州港，可顺路看港口"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_longmen_1",
+        "url": "/photos/guinan/longmen_1.jpg",
+        "caption": "钦州龙门大桥（茅尾海出海口）",
+        "lat": 21.7459,
+        "lng": 108.5218,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Glabb",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Longmen_Bridge_in_Qinzhou.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:49:00.000Z",
+    "updatedAt": "2026-12-11T08:49:00.000Z"
+  },
+  {
+    "id": "story_gn_sanniangwan",
+    "title": "三娘湾",
+    "subtitle": "中华白海豚之乡",
+    "note": "\"中华白海豚之乡\"：三娘石、渔村、渔船与粉色海豚同框的海湾。",
+    "date": "2026-12-11",
+    "locationName": "钦州",
+    "lat": 21.6313,
+    "lng": 108.7828,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "钦州"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 12,
+    "tier": "gx",
+    "level": 3,
+    "view": {
+      "zoom": 11.54,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "中华白海豚（成年呈粉色）",
+      "三娘石",
+      "乌雷岭",
+      "渔村与渔船",
+      "海上渔排"
+    ],
+    "food": [
+      "青蟹、大蚝、对虾、石斑鱼（当地\"四大名产\"）",
+      "渔家饭"
+    ],
+    "tips": [
+      "观海豚需乘船，4–5 月与 9–11 月较易见到（以景区安排为准）",
+      "距钦州市区约 50 公里",
+      "退潮时可赶海"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_sanniangwan_1",
+        "url": "/photos/guinan/sanniangwan_1.jpg",
+        "caption": "中华白海豚（Sousa chinensis）——三娘湾的\"明星\"",
+        "lat": 21.6313,
+        "lng": 108.7828,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "user:takoradee",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+          "page": "https://commons.wikimedia.org/wiki/File:Pink_Dolphin.JPG",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:48:00.000Z",
+    "updatedAt": "2026-12-11T08:48:00.000Z"
+  },
+  {
+    "id": "story_gn_bailangtan",
+    "title": "白浪滩",
+    "subtitle": "江山半岛",
+    "note": "江山半岛上的黑沙滩，沙粒黝黑细腻，白浪一层层涌上来，是冲浪爱好者的据点。",
+    "date": "2026-12-11",
+    "locationName": "防城港",
+    "lat": 21.5453,
+    "lng": 108.2882,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "防城港"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 13,
+    "tier": "gx",
+    "level": 3,
+    "view": {
+      "zoom": 11.61,
+      "bearing": 20,
+      "pitch": 55
+    },
+    "highlights": [
+      "黑色沙滩",
+      "冲浪、帆板",
+      "江山半岛海岸线",
+      "日出"
+    ],
+    "food": [
+      "企沙渔港海鲜",
+      "沙虫"
+    ],
+    "tips": [
+      "沙滩免费开放，部分项目另行收费",
+      "浪大，适合冲浪初学者",
+      "距防城港市区约 25 公里"
+    ],
+    "photos": [],
+    "createdAt": "2026-12-11T08:47:00.000Z",
+    "updatedAt": "2026-12-11T08:47:00.000Z"
+  },
+  {
+    "id": "story_gn_guaishitan",
+    "title": "怪石滩",
+    "subtitle": "江山半岛东南端",
+    "note": "江山半岛东南端的礁石海岸，海蚀地貌千姿百态，是摄影与观海的好去处。",
+    "date": "2026-12-11",
+    "locationName": "防城港",
+    "lat": 21.5011,
+    "lng": 108.217,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "防城港"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 14,
+    "tier": "gx",
+    "level": 2,
+    "view": {
+      "zoom": 11.69,
+      "bearing": 0,
+      "pitch": 57
+    },
+    "highlights": [
+      "海蚀礁石",
+      "观海栈道",
+      "日出",
+      "礁石摄影"
+    ],
+    "food": [
+      "企沙渔港海鲜"
+    ],
+    "tips": [
+      "礁石湿滑，注意安全",
+      "与白浪滩相距约 8 公里，可一线串联",
+      "涨潮时部分礁石被淹没"
+    ],
+    "photos": [],
+    "createdAt": "2026-12-11T08:46:00.000Z",
+    "updatedAt": "2026-12-11T08:46:00.000Z"
+  },
+  {
+    "id": "story_gn_shiwandashan",
+    "title": "十万大山",
+    "subtitle": "国家森林公园",
+    "note": "桂南的最高峰群，主峰薯莨岭海拔 1462 米，北回归线附近的\"天然氧吧\"。",
+    "date": "2026-12-11",
+    "locationName": "防城港 · 上思",
+    "lat": 21.8717,
+    "lng": 107.8922,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "防城港"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 15,
+    "tier": "gx",
+    "level": 2,
+    "view": {
+      "zoom": 11.27,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "十万大山国家森林公园",
+      "原始森林与溪瀑",
+      "高山草甸",
+      "云海"
+    ],
+    "food": [
+      "上思香糯",
+      "山野菜",
+      "野生菌"
+    ],
+    "tips": [
+      "山区昼夜温差大，带件外套",
+      "雨季道路湿滑",
+      "从上思县城包车或乘班车进山"
+    ],
+    "photos": [],
+    "createdAt": "2026-12-11T08:45:00.000Z",
+    "updatedAt": "2026-12-11T08:45:00.000Z"
+  },
+  {
+    "id": "story_gn_wanwei-jintan",
+    "title": "万尾金滩",
+    "subtitle": "京岛风景名胜区",
+    "note": "京族三岛（万尾、巫头、沥尾）上的金色沙滩，这里是中国唯一的京族聚居地。",
+    "date": "2026-12-11",
+    "locationName": "防城港 · 东兴",
+    "lat": 21.5244,
+    "lng": 108.1539,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "防城港"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 16,
+    "tier": "gx",
+    "level": 3,
+    "view": {
+      "zoom": 11.69,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "金滩",
+      "京族哈节（农历六月初十）",
+      "独弦琴与京族文化",
+      "渔排与红树林"
+    ],
+    "food": [
+      "京族鱼露",
+      "风吹饼",
+      "海鲜",
+      "沙虫"
+    ],
+    "tips": [
+      "哈节期间最热闹",
+      "距东兴市区约 20 公里",
+      "沙滩免费开放"
+    ],
+    "photos": [],
+    "createdAt": "2026-12-11T08:44:00.000Z",
+    "updatedAt": "2026-12-11T08:44:00.000Z"
+  },
+  {
+    "id": "story_gn_zhushan",
+    "title": "竹山 · 北仑河口",
+    "subtitle": "大清国一号界碑",
+    "note": "中越界河北仑河在此入海，岸边立着 1890 年竖立的大清国一号界碑。",
+    "date": "2026-12-11",
+    "locationName": "防城港 · 东兴",
+    "lat": 21.5447,
+    "lng": 108.0514,
+    "tags": [
+      "桂南山海",
+      "钦北防",
+      "防城港"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 17,
+    "tier": "gx",
+    "level": 2,
+    "view": {
+      "zoom": 11.86,
+      "bearing": 0,
+      "pitch": 57
+    },
+    "highlights": [
+      "大清国一号界碑（1890 年立）",
+      "\"山海相连\"雕塑",
+      "北仑河口红树林",
+      "界河入海口"
+    ],
+    "food": [
+      "东兴海鲜",
+      "越南小吃"
+    ],
+    "tips": [
+      "与东兴口岸相距约 7 公里，可一并游览",
+      "界碑是文物，请勿触摸、刻画"
+    ],
+    "photos": [
+      {
+        "id": "photo_gn_zhushan_1",
+        "url": "/photos/guinan/zhushan_1.jpg",
+        "caption": "大清国一号界碑",
+        "lat": 21.5447,
+        "lng": 108.0514,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:No._1_Boundary_Stone_of_Qing_Dynasty_Qinzhou_in_Zhushan,_Dongxing_(20240220163212).jpg",
+          "source": "Wikimedia Commons"
+        }
+      },
+      {
+        "id": "photo_gn_zhushan_2",
+        "url": "/photos/guinan/zhushan_2.jpg",
+        "caption": "竹山\"山海相连\"雕塑",
+        "lat": 21.5447,
+        "lng": 108.0514,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mountain-Sea_Connection_sculpture_at_Zhushan,_Dongxing_(20240220162710).jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:43:00.000Z",
+    "updatedAt": "2026-12-11T08:43:00.000Z"
+  },
+  {
+    "id": "story_gn_dongxing",
+    "title": "东兴口岸",
+    "subtitle": "中国东兴 — 越南芒街",
+    "note": "中国与越南海陆相连的口岸城市，国门大楼与北仑河大桥是它的标志。",
+    "date": "2026-12-11",
+    "locationName": "防城港 · 东兴",
+    "lat": 21.5529,
+    "lng": 107.9931,
+    "tags": [
+      "桂南山海",
+      "边境口岸",
+      "防城港"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 18,
+    "tier": "border",
+    "level": 3,
+    "view": {
+      "zoom": 11.77,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "东兴口岸国门",
+      "北仑河大桥（中越一桥）",
+      "北仑河二桥",
+      "中越边贸街"
+    ],
+    "food": [
+      "越南春卷",
+      "滴漏咖啡",
+      "东兴海鲜",
+      "鸡粉"
+    ],
+    "tips": [
+      "国门景区与口岸联检区相邻，拍照请在允许区域",
+      "自驾可停二桥停车场；东兴高铁站有接驳专线到口岸",
+      "边贸街商品请认准正规商家"
+    ],
+    "crossBorder": {
+      "title": "通关与跨境",
+      "items": [
+        "通关时间：自 2026-03-23 起，北仑河一桥、二桥旅客通关为北京时间 8:00–21:00；持普通护照的旅客走二桥通道",
+        "证件：中国普通护照赴越需签证。越南电子签最长 90 天，单次 25 美元、多次 50 美元，申请时须指定入境口岸（芒街在可用口岸名单内）",
+        "交通：防城港—东兴高铁约 20 分钟，东兴站有接驳公交到口岸；防城港—越南先安国际直达客运每日 1 班，9:00 发车",
+        "提示：换汇请到正规点；越南比北京时间晚 1 小时"
+      ],
+      "sources": [
+        {
+          "label": "东兴市商务和口岸管理局公告（2026-03-12）",
+          "url": "http://www.dxzf.gov.cn/dxdt/tzgg/t27341458.shtml"
+        },
+        {
+          "label": "越南电子签官方入口",
+          "url": "https://evisa.gov.vn/"
+        },
+        {
+          "label": "越南政府门户：e-visa 口岸扩至 83 个",
+          "url": "https://en.baochinhphu.vn/more-choices-for-foreigners-with-e-visa-to-enter-and-exit-viet-nam-111251203153134777.htm"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_dongxing_1",
+        "url": "/photos/guinan/dongxing_1.jpg",
+        "caption": "东兴口岸国门",
+        "lat": 21.5529,
+        "lng": 107.9931,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Ken Marshall from Taipei, Taiwan",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Dongxing_(5805479154).jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:42:00.000Z",
+    "updatedAt": "2026-12-11T08:42:00.000Z"
+  },
+  {
+    "id": "story_gn_mongcai",
+    "title": "芒街",
+    "subtitle": "Móng Cái",
+    "note": "越南广宁省北部边境城市，与东兴隔北仑河相望，是越南北方对华最大的口岸。",
+    "date": "2026-12-11",
+    "locationName": "越南 · 广宁省",
+    "lat": 21.5298,
+    "lng": 107.968,
+    "tags": [
+      "桂南山海",
+      "越南"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 19,
+    "tier": "vn",
+    "level": 3,
+    "view": {
+      "zoom": 11.77,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "芒街口岸（Cửa khẩu Móng Cái）",
+      "北仑河（越方称 Ka Long）",
+      "茶古海滩（Trà Cổ）",
+      "边贸市场"
+    ],
+    "food": [
+      "越南河粉（Phở）",
+      "滴漏咖啡",
+      "越式法棍",
+      "海鲜"
+    ],
+    "tips": [
+      "市区不大，口岸、市场与茶古海滩可半日串联",
+      "茶古海滩距市区约 10 公里",
+      "过境后先确认返程时间与口岸通关时段"
+    ],
+    "crossBorder": {
+      "title": "入境与交通",
+      "items": [
+        "入境：中国公民持普通护照需越南签证或电子签（可用口岸含芒街）；护照有效期须至少 6 个月并留空白页",
+        "交通：过东兴口岸即达芒街；芒街—下龙湾约 180 公里，芒街—河内约 300 公里（参考）",
+        "提示：越方口岸公职人员索要小费属违规；备好越南盾现金，微信、支付宝跨境扫码受理范围有限"
+      ],
+      "sources": [
+        {
+          "label": "越南电子签官方入口",
+          "url": "https://evisa.gov.vn/"
+        },
+        {
+          "label": "驻越南使馆：赴越旅游安全提醒（2025-12-25）",
+          "url": "https://vn.china-embassy.gov.cn/lsyw/202512/t20251225_11787064.htm"
+        },
+        {
+          "label": "驻越南使馆经参处：微信用户可在越扫码支付（2026-08-06）",
+          "url": "https://vn.mofcom.gov.cn/jmxw/art/2026/art_7704c46ab1a74fa7a6f0761ca5f306e7.html"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_mongcai_1",
+        "url": "/photos/guinan/mongcai_1.jpg",
+        "caption": "越南芒街口岸",
+        "lat": 21.5298,
+        "lng": 107.968,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "kenner116",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:CuakhauMongCai.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:41:00.000Z",
+    "updatedAt": "2026-12-11T08:41:00.000Z"
+  },
+  {
+    "id": "story_gn_halong",
+    "title": "下龙湾",
+    "subtitle": "Hạ Long Bay",
+    "note": "世界自然遗产：1600 多座喀斯特岛屿散落在翡翠色的海湾里。",
+    "date": "2026-12-11",
+    "locationName": "越南 · 广宁省",
+    "lat": 20.9536,
+    "lng": 107.0555,
+    "tags": [
+      "桂南山海",
+      "越南"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 20,
+    "tier": "vn",
+    "level": 3,
+    "view": {
+      "zoom": 11.47,
+      "bearing": 0,
+      "pitch": 57
+    },
+    "highlights": [
+      "喀斯特孤峰与海岛",
+      "游船巡游：斗鸡石、天宫洞、惊讶洞",
+      "蒂托普岛（Ti Tốp）",
+      "白斋海滩与巡洲岛"
+    ],
+    "food": [
+      "游船海鲜餐",
+      "越南春卷",
+      "河粉"
+    ],
+    "tips": [
+      "游船有 1 日游与 2 日 1 夜过夜船，预订时确认航线与登船码头",
+      "海上有风浪，晕船者提前准备",
+      "白斋海滩与巡洲岛码头是主要游客集散点"
+    ],
+    "crossBorder": {
+      "title": "交通与费用",
+      "items": [
+        "交通：芒街—下龙约 180 公里（车程 3–4 小时，参考）；下龙—河内约 160 公里；下龙（巡洲码头）—吉婆岛有汽车渡轮",
+        "费用：广宁省自 2025-05-01 起对新增 6/7/8 号游览路线收费（15 万 / 60 万 / 7 万越南盾每人）；下龙国际客运港自 2026-07-01 起单独收取乘船客票（单程 4 万、往返 8 万越南盾），与游船套餐分开计",
+        "提示：勿接受港外兜售的船只；部分区域开放状态变化快，按出行日期再确认"
+      ],
+      "sources": [
+        {
+          "label": "广宁报中文版：下龙湾新增游览路线收费标准",
+          "url": "https://chinese.baoquangninh.vn/article-post3346430.html"
+        },
+        {
+          "label": "吉婆岛渡轮时刻与票价（Cat Ba Outdoors）",
+          "url": "https://www.catbaoutdoors.vn/zh-tw/blog/cat-ba-cable-car-gia-luan-ferry-2026"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_halong_1",
+        "url": "/photos/guinan/halong_1.jpg",
+        "caption": "下龙湾的喀斯特海岛",
+        "lat": 20.9536,
+        "lng": 107.0555,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Thierry Boriecolour adjusted by Lycaon",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Halong_ensemble_(colour_corrected).jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:40:00.000Z",
+    "updatedAt": "2026-12-11T08:40:00.000Z"
+  },
+  {
+    "id": "story_gn_catba",
+    "title": "吉婆岛",
+    "subtitle": "Cát Bà",
+    "note": "下龙湾最大的岛屿，喀斯特峰林、国家公园与渔港小镇共处一岛。",
+    "date": "2026-12-11",
+    "locationName": "越南 · 海防",
+    "lat": 20.724,
+    "lng": 107.0498,
+    "tags": [
+      "桂南山海",
+      "越南"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 21,
+    "tier": "vn",
+    "level": 2,
+    "view": {
+      "zoom": 11.54,
+      "bearing": 300,
+      "pitch": 57
+    },
+    "highlights": [
+      "吉婆国家公园",
+      "炮台公园（Thần Công）俯瞰海湾",
+      "渔港与水上渔村",
+      "徒步、攀岩"
+    ],
+    "food": [
+      "海鲜",
+      "越南家常菜"
+    ],
+    "tips": [
+      "岛上住宿集中在吉婆镇，旺季提前预订",
+      "国家公园徒步路线注意开放时间",
+      "雨季山路湿滑"
+    ],
+    "crossBorder": {
+      "title": "交通与安全",
+      "items": [
+        "交通：下龙巡洲码头 ⇄ 嘉论港汽车渡轮约 50 分钟；海防（东拜、嘉诚）有渡轮往来吉婆岛，时刻以运营方为准",
+        "安全：岛上山路多，无越南驾照切勿租借摩托车驾驶（驻越使馆提醒）"
+      ],
+      "sources": [
+        {
+          "label": "吉婆岛渡轮时刻与票价（Cat Ba Outdoors）",
+          "url": "https://www.catbaoutdoors.vn/zh-tw/blog/cat-ba-cable-car-gia-luan-ferry-2026"
+        },
+        {
+          "label": "驻越南使馆：暑期旅游安全提醒（2026-08-20）",
+          "url": "https://vn.china-embassy.gov.cn/chn///////lsyw/202608/t20260820_12007533.htm"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_catba_1",
+        "url": "/photos/guinan/catba_1.jpg",
+        "caption": "从炮台公园俯瞰吉婆岛海湾",
+        "lat": 20.724,
+        "lng": 107.0498,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Jakub Hałun",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island,_Vietnam,_20240130_1601_4441.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:39:00.000Z",
+    "updatedAt": "2026-12-11T08:39:00.000Z"
+  },
+  {
+    "id": "story_gn_haiphong",
+    "title": "海防",
+    "subtitle": "Hải Phòng",
+    "note": "越南北部最大的港口城市，红河三角洲的海上门户。",
+    "date": "2026-12-11",
+    "locationName": "越南 · 海防市",
+    "lat": 20.8651,
+    "lng": 106.6838,
+    "tags": [
+      "桂南山海",
+      "越南"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 22,
+    "tier": "vn",
+    "level": 2,
+    "view": {
+      "zoom": 11.47,
+      "bearing": 0,
+      "pitch": 53
+    },
+    "highlights": [
+      "禁江（Cấm）两岸与跨江大桥",
+      "海防大剧院",
+      "涂山（Đồ Sơn）海滨度假区",
+      "仁寿古祠"
+    ],
+    "food": [
+      "海鲜",
+      "越式法棍",
+      "河粉"
+    ],
+    "tips": [
+      "城市景点集中在禁江两岸，步行或打车皆可",
+      "涂山距市区约 20 公里",
+      "海防是前往吉婆岛与下龙湾的重要枢纽"
+    ],
+    "crossBorder": {
+      "title": "交通",
+      "items": [
+        "河内—海防约 120 公里，走高速公路约 1.5 小时（参考）",
+        "海防—吉婆岛有渡轮；海防—下龙约 60 公里",
+        "提示：涂山是越南著名的海滨浴场，夏季游客较多"
+      ],
+      "sources": [
+        {
+          "label": "吉婆岛渡轮时刻与票价（Cat Ba Outdoors）",
+          "url": "https://www.catbaoutdoors.vn/zh-tw/blog/cat-ba-cable-car-gia-luan-ferry-2026"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_haiphong_1",
+        "url": "/photos/guinan/haiphong_1.jpg",
+        "caption": "海防禁江两岸",
+        "lat": 20.8651,
+        "lng": 106.6838,
+        "width": 500,
+        "height": 333,
+        "credit": {
+          "artist": "HP1992",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Skyline_s%C3%B4ng_C%E1%BA%A5m_H%E1%BA%A3i_Ph%C3%B2ng.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:38:00.000Z",
+    "updatedAt": "2026-12-11T08:38:00.000Z"
+  },
+  {
+    "id": "story_gn_hanoi",
+    "title": "河内",
+    "subtitle": "Hà Nội",
+    "note": "越南首都：千年古都的湖泊与庙宇，叠着法式殖民建筑的影子。",
+    "date": "2026-12-11",
+    "locationName": "越南 · 首都",
+    "lat": 21.0288,
+    "lng": 105.8525,
+    "tags": [
+      "桂南山海",
+      "越南"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 23,
+    "tier": "vn",
+    "level": 3,
+    "view": {
+      "zoom": 11.34,
+      "bearing": 20,
+      "pitch": 53
+    },
+    "highlights": [
+      "还剑湖与龟塔",
+      "老城区（三十六行街）",
+      "圣若瑟主教座堂",
+      "巴亭广场与胡志明纪念堂",
+      "文庙"
+    ],
+    "food": [
+      "河粉（Phở）",
+      "蛋咖啡",
+      "越式三明治（Bánh mì）",
+      "滴漏咖啡",
+      "莲子糖水"
+    ],
+    "tips": [
+      "老城区街道窄，步行体验最好",
+      "还剑湖周边清晨与傍晚最热闹",
+      "参观巴亭广场等场所注意着装与礼仪"
+    ],
+    "crossBorder": {
+      "title": "到达与实用信息",
+      "items": [
+        "到达：南宁—河内国际列车（T8701 次南宁 18:05 始发，次日 6:30 抵河内嘉林；12306 买不到，须持护照到车站窗口购票）；南宁—河内\"高铁+跨境大巴\"约 6 小时",
+        "实用：打车用 Grab、Be；电压 220V；比北京时间晚 1 小时；现金为主，微信支付 2026-08 已接入越南 NAPAS 跨境二维码，但受理范围有限",
+        "安全：摩托车多，勿租驾；警惕飞车抢窃；严禁参与跨境赌博；领保电话 0084-24-39331000，越南报警 0084-113"
+      ],
+      "sources": [
+        {
+          "label": "南宁市政府：中越国际旅客列车恢复开行（2025-05-23）",
+          "url": "https://www.nanning.gov.cn/ywzx/bmdt/2025nbmdt/t6343772.html"
+        },
+        {
+          "label": "驻越南使馆经参处：微信用户可在越扫码支付（2026-08-06）",
+          "url": "https://vn.mofcom.gov.cn/jmxw/art/2026/art_7704c46ab1a74fa7a6f0761ca5f306e7.html"
+        },
+        {
+          "label": "驻越南使馆：赴越旅游安全提醒（2025-12-25）",
+          "url": "https://vn.china-embassy.gov.cn/lsyw/202512/t20251225_11787064.htm"
+        },
+        {
+          "label": "驻越南使馆：暑期旅游安全提醒（2026-08-20）",
+          "url": "https://vn.china-embassy.gov.cn/chn///////lsyw/202608/t20260820_12007533.htm"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_hanoi_1",
+        "url": "/photos/guinan/hanoi_1.jpg",
+        "caption": "还剑湖与龟塔",
+        "lat": 21.0288,
+        "lng": 105.8525,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Shyamal",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Hoan_Kiem_3.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:37:00.000Z",
+    "updatedAt": "2026-12-11T08:37:00.000Z"
+  },
+  {
+    "id": "story_gn_trangan",
+    "title": "陆龙湾",
+    "subtitle": "Tràng An · 宁平",
+    "note": "宁平省的喀斯特河谷：乘船穿行于溶洞与水道之间，号称\"陆上的下龙湾\"。",
+    "date": "2026-12-11",
+    "locationName": "越南 · 宁平省",
+    "lat": 20.2714,
+    "lng": 105.9101,
+    "tags": [
+      "桂南山海",
+      "越南"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 24,
+    "tier": "vn",
+    "level": 2,
+    "view": {
+      "zoom": 11.47,
+      "bearing": 0,
+      "pitch": 55
+    },
+    "highlights": [
+      "长安（Tràng An）游船",
+      "碧洞寺（Bích Động）",
+      "华闾古都",
+      "舞洞（Hang Múa）观景台"
+    ],
+    "food": [
+      "宁平山羊",
+      "炒饭",
+      "越南茶"
+    ],
+    "tips": [
+      "游船码头在长安景区入口，旺季排队较长",
+      "洞内低矮，登船穿好救生衣并注意头部",
+      "华闾古都与碧洞寺可安排在同一天"
+    ],
+    "crossBorder": {
+      "title": "交通",
+      "items": [
+        "河内—宁平约 2 小时车程（参考），可乘巴士或火车",
+        "景区以游船为主，有手划与机划之分，价格与路线不同，购票时确认"
+      ],
+      "sources": []
+    },
+    "photos": [
+      {
+        "id": "photo_gn_trangan_1",
+        "url": "/photos/guinan/trangan_1.jpg",
+        "caption": "长安喀斯特河谷与游船",
+        "lat": 20.2714,
+        "lng": 105.9101,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Jakub Hałun",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1456_5313.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:36:00.000Z",
+    "updatedAt": "2026-12-11T08:36:00.000Z"
+  },
+  {
+    "id": "story_gn_langson",
+    "title": "谅山",
+    "subtitle": "Lạng Sơn",
+    "note": "越南北部边境省会，友谊关出境后的第一站，一座被喀斯特峰林围住的山城。",
+    "date": "2026-12-11",
+    "locationName": "越南 · 谅山省",
+    "lat": 21.8511,
+    "lng": 106.7622,
+    "tags": [
+      "桂南山海",
+      "越南"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 25,
+    "tier": "vn",
+    "level": 2,
+    "view": {
+      "zoom": 11.4,
+      "bearing": 0,
+      "pitch": 53
+    },
+    "highlights": [
+      "排隘山（Phai Vệ）观景",
+      "马识（Nhà Mạc）古城墙",
+      "三青洞（Tam Thanh）",
+      "奇穷河"
+    ],
+    "food": [
+      "烤肉粉（Bún chả）",
+      "酸汤",
+      "野生菜"
+    ],
+    "tips": [
+      "城市不大，排隘山与马识古城可步行串联",
+      "边境地区请随身携带证件",
+      "同登是铁路口岸，列车旅客在此办理通关"
+    ],
+    "crossBorder": {
+      "title": "交通",
+      "items": [
+        "友谊关—同登—谅山约 20 公里；谅山—河内约 150 公里，公路 2–3 小时（参考）",
+        "可作为友谊关出境后的半日游；中越国际列车经同登铁路口岸"
+      ],
+      "sources": [
+        {
+          "label": "凭祥市政府：高铁\"牵手\"跨境快巴（2026-02-13）",
+          "url": "http://www.pxszf.gov.cn/xwzx_1560/zwyw/ZWDT_2026/t27264030.shtml"
+        },
+        {
+          "label": "南宁市政府：中越国际旅客列车恢复开行（2025-05-23）",
+          "url": "https://www.nanning.gov.cn/ywzx/bmdt/2025nbmdt/t6343772.html"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_langson_1",
+        "url": "/photos/guinan/langson_1.jpg",
+        "caption": "从排隘山俯瞰谅山",
+        "lat": 21.8511,
+        "lng": 106.7622,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Dominic Nelson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:L%E1%BA%A1ng_S%C6%A1n_-_View_from_Phai_V%E1%BB%87_mountain_Feb_2024.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:35:00.000Z",
+    "updatedAt": "2026-12-11T08:35:00.000Z"
+  },
+  {
+    "id": "story_gn_youyiguan",
+    "title": "友谊关",
+    "subtitle": "凭祥 — 越南友谊口岸",
+    "note": "中越陆路大通道上的名关：关楼扼守谷口，湘桂铁路与高速公路由此出境。",
+    "date": "2026-12-11",
+    "locationName": "崇左 · 凭祥",
+    "lat": 21.9764,
+    "lng": 106.7121,
+    "tags": [
+      "桂南山海",
+      "边境口岸",
+      "崇左"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 26,
+    "tier": "border",
+    "level": 3,
+    "view": {
+      "zoom": 11.47,
+      "bearing": 330,
+      "pitch": 55
+    },
+    "highlights": [
+      "友谊关关楼与\"友谊关\"匾额",
+      "关前广场与法式旧楼",
+      "湘桂铁路（凭祥—同登）",
+      "浦寨边贸城"
+    ],
+    "food": [
+      "壮家簸箕宴",
+      "越南咖啡",
+      "热带水果"
+    ],
+    "tips": [
+      "关楼景区与口岸通道相邻，参观与通关路线不同",
+      "浦寨边贸城以红木与东南亚商品著称",
+      "凭祥站有动车通往南宁"
+    ],
+    "crossBorder": {
+      "title": "通关与跨境",
+      "items": [
+        "通关：友谊关口岸（凭祥—越南友谊 Hữu Nghị）。主通道旅客通关时段未查到官方公告，出行前请核实；浦寨旅检通道自 2026-09-01 起试行 08:00–19:30 连贯通关",
+        "交通：南宁—河内\"高铁+跨境大巴\"联运全程约 6 小时；凭祥—谅山—河内公路约 170 公里。T8701 次列车南宁 18:05 始发，经凭祥铁路口岸出境，次日 6:30 抵河内，软卧约 215 元，12306 买不到，须持护照到车站窗口购票",
+        "边境旅游：凭祥凭身份证可办《出入境通行证》参加指定线路的跟团跨境游（如凭祥—谅山一日游）；按《边境旅游管理办法》，边境旅游须由旅行社组团",
+        "提示：同登铁路口岸是否受理电子签存在官方口径冲突（2025-05 报道称不受理，2025-12 决议已列入），乘火车前请向铁路与口岸核实"
+      ],
+      "sources": [
+        {
+          "label": "凭祥市政府：高铁\"牵手\"跨境快巴（2026-02-13）",
+          "url": "http://www.pxszf.gov.cn/xwzx_1560/zwyw/ZWDT_2026/t27264030.shtml"
+        },
+        {
+          "label": "浦寨旅检通道通关时间调整（2026-09-01）",
+          "url": "http://guangxi.china.com.cn/2026-09/01/content_43485028.html"
+        },
+        {
+          "label": "南宁市政府：中越国际旅客列车恢复开行（2025-05-23）",
+          "url": "https://www.nanning.gov.cn/ywzx/bmdt/2025nbmdt/t6343772.html"
+        },
+        {
+          "label": "《边境旅游管理办法》（2025-06-01 施行）",
+          "url": "https://www.gov.cn/gongbao/2025/issue_12086/202506/content_7026999.html"
+        },
+        {
+          "label": "越南政府门户：e-visa 口岸扩至 83 个",
+          "url": "https://en.baochinhphu.vn/more-choices-for-foreigners-with-e-visa-to-enter-and-exit-viet-nam-111251203153134777.htm"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_youyiguan_1",
+        "url": "/photos/guinan/youyiguan_1.jpg",
+        "caption": "友谊关关楼",
+        "lat": 21.9764,
+        "lng": 106.7121,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Costi",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E5%8F%8B%E8%B0%8A%E5%85%B3_(7364261402).jpg",
+          "source": "Wikimedia Commons"
+        }
+      },
+      {
+        "id": "photo_gn_youyiguan_2",
+        "url": "/photos/guinan/youyiguan_2.jpg",
+        "caption": "越南一侧的友谊口岸",
+        "lat": 21.9764,
+        "lng": 106.7121,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "Gió Đông (thảo luận)",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Cua_khau_Huu_Nghi.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:34:00.000Z",
+    "updatedAt": "2026-12-11T08:34:00.000Z"
+  },
+  {
+    "id": "story_gn_detian",
+    "title": "德天跨国瀑布",
+    "subtitle": "中国德天 — 越南板约",
+    "note": "中越两国的瀑布隔河相连，常被称为亚洲第一大跨国瀑布。",
+    "date": "2026-12-11",
+    "locationName": "崇左 · 大新",
+    "lat": 22.8559,
+    "lng": 106.7232,
+    "tags": [
+      "桂南山海",
+      "边境口岸",
+      "崇左"
+    ],
+    "collection": "桂南山海 · 中越跨境",
+    "order": 27,
+    "tier": "border",
+    "level": 3,
+    "view": {
+      "zoom": 11.4,
+      "bearing": 350,
+      "pitch": 55
+    },
+    "highlights": [
+      "德天瀑布（中国侧）",
+      "板约瀑布（越南侧）",
+      "归春河（中越界河）",
+      "53 号界碑",
+      "竹筏观瀑"
+    ],
+    "food": [
+      "壮家菜：竹筒鸡、五色糯米饭",
+      "越南咖啡"
+    ],
+    "tips": [
+      "景区内有观光车与竹筏，步行距离较长",
+      "瀑布水量季节差异大，丰水期水雾重",
+      "边境线附近请勿越界拍照"
+    ],
+    "crossBorder": {
+      "title": "跨境与提示",
+      "items": [
+        "跨境：德天（板约）瀑布跨境旅游合作区 2023-09-15 试运营，持护照或《出入境通行证》可免签过联检楼到越方板约瀑布一侧\"一日游两国\"，但仅限合作区范围，不能进入越南其他城市",
+        "交通：南宁、崇左自驾约 3 小时（参考）；大新县城有班车",
+        "提示：6–10 月丰水期最壮观；边境地区请遵守边防管理规定"
+      ],
+      "sources": [
+        {
+          "label": "德天跨境旅游合作区客流报道（2025-12-24）",
+          "url": "https://news.gxtv.cn/article/detail_907540a457f64f258bd6a7a285345f36.html"
+        },
+        {
+          "label": "《边境旅游管理办法》（2025-06-01 施行）",
+          "url": "https://www.gov.cn/gongbao/2025/issue_12086/202506/content_7026999.html"
+        }
+      ]
+    },
+    "photos": [
+      {
+        "id": "photo_gn_detian_1",
+        "url": "/photos/guinan/detian_1.jpg",
+        "caption": "德天跨国瀑布",
+        "lat": 22.8559,
+        "lng": 106.7232,
+        "width": 800,
+        "height": 533,
+        "credit": {
+          "artist": "jankgo",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ban_Gioc_-_Detian_Falls2.jpg",
+          "source": "Wikimedia Commons"
+        }
+      }
+    ],
+    "createdAt": "2026-12-11T08:33:00.000Z",
+    "updatedAt": "2026-12-11T08:33:00.000Z"
   }
 ]

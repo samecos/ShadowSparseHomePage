@@ -20,9 +20,14 @@ export default async function MapPage() {
     readCollection<MapStory>('map-stories'),
     readCollection<Photo>('photos')
   ]);
-  const sorted = [...stories].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  const sorted = [...stories].sort((a, b) => {
+    const aOrder = typeof a.order === 'number' ? a.order : null;
+    const bOrder = typeof b.order === 'number' ? b.order : null;
+    if (a.collection && a.collection === b.collection && aOrder !== null && bOrder !== null) {
+      return aOrder - bOrder;
+    }
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
   const mappedPhotos = visiblePhotos(photos, admin).filter((photo) => photo.deletedAt == null);
 
   return (

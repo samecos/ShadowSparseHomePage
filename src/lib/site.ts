@@ -4,6 +4,12 @@ const mapAttribution =
 
 export const mapLayers = [
   {
+    id: 'topo',
+    label: '山海地形',
+    tileUrl: '/api/map-tiles/topo/{z}/{x}/{y}',
+    attribution: mapAttribution
+  },
+  {
     id: 'satellite',
     label: '卫星影像',
     tileUrl: '/api/map-tiles/satellite/{z}/{x}/{y}',
@@ -11,7 +17,7 @@ export const mapLayers = [
   },
   {
     id: 'base',
-    label: 'Base 地图',
+    label: '素雅底图',
     tileUrl: '/api/map-tiles/base/{z}/{x}/{y}',
     attribution: mapAttribution
   }
@@ -19,8 +25,11 @@ export const mapLayers = [
 
 export type MapLayerId = (typeof mapLayers)[number]['id'];
 
+const envLayer = process.env.NEXT_PUBLIC_MAP_DEFAULT_LAYER;
 const defaultMapLayer: MapLayerId =
-  process.env.NEXT_PUBLIC_MAP_DEFAULT_LAYER === 'base' ? 'base' : 'satellite';
+  envLayer === 'base' || envLayer === 'satellite' || envLayer === 'topo'
+    ? envLayer
+    : 'topo';
 
 export const site = {
   name: '疏影渡',
@@ -44,8 +53,11 @@ export const site = {
   map: {
     center: [30.2501, 120.1402] as [number, number],
     zoom: 12,
-    minZoom: 3,
+    minZoom: 2.5,
     maxZoom: 18,
+    defaultPitch: 48,
+    defaultExaggeration: 2.0,
+    terrainTileUrl: '/api/map-tiles/terrain/{z}/{x}/{y}',
     defaultLayer: defaultMapLayer,
     layers: mapLayers
   },

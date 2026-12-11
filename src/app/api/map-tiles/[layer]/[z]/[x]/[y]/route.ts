@@ -5,22 +5,43 @@ type Context = {
 };
 
 type RasterLayer = {
+  kind: 'maps' | 'tiles';
   mapId: string;
-  format: 'jpg' | 'png';
+  format: 'jpg' | 'png' | 'webp';
+  maxZoom?: number;
 };
 
 function resolveLayer(layer: string): RasterLayer | null {
   if (layer === 'satellite') {
     return {
+      kind: 'maps',
       mapId: process.env.MAPTILER_SATELLITE_MAP_ID ?? 'satellite-v4',
       format: 'jpg'
     };
   }
 
+  if (layer === 'topo') {
+    return {
+      kind: 'maps',
+      mapId: process.env.MAPTILER_TOPO_MAP_ID ?? 'topo-v2',
+      format: 'png'
+    };
+  }
+
   if (layer === 'base') {
     return {
+      kind: 'maps',
       mapId: process.env.MAPTILER_BASE_MAP_ID ?? 'base-v4',
       format: 'png'
+    };
+  }
+
+  if (layer === 'terrain') {
+    return {
+      kind: 'tiles',
+      mapId: process.env.MAPTILER_TERRAIN_TILESET_ID ?? 'terrain-rgb-v2',
+      format: 'webp',
+      maxZoom: 14
     };
   }
 
@@ -42,7 +63,8 @@ export async function GET(request: NextRequest, context: Context) {
   }
 
   const z = parseCoordinate(rawZ);
-  if (z === null || z > 24) {
+  const maxZ = rasterLayer.maxZoom ?? 24;
+  if (z === null || z > maxZ) {
     return new Response('Invalid tile z coordinate.', { status: 400 });
   }
 
@@ -60,7 +82,7 @@ export async function GET(request: NextRequest, context: Context) {
   }
 
   const upstreamUrl = new URL(
-    `https://api.maptiler.com/maps/${rasterLayer.mapId}/${z}/${x}/${y}.${rasterLayer.format}`
+    `https://api.maptiler.com/${rasterLayer.kind}/${rasterLayer.mapId}/${z}/${x}/${y}.${rasterLayer.format}`
   );
   upstreamUrl.searchParams.set('key', key);
 
@@ -91,15 +113,19 @@ export async function GET(request: NextRequest, context: Context) {
 
   if (upstream.ok === false) {
     console.error(
-      `[map-tiles] MapTiler responded ${upstream.status} for ${rasterLayer.mapId}/${z}/${x}/${y}.`
+      `[map-tiles] MapTiler responded ${upstream.status} for ${rasterLayer.kind}/${rasterLayer.mapId}/${z}/${x}/${y}.`
     );
     return new Response('Map tile request was rejected.', { status: upstream.status });
   }
 
+  const fallbackType =
+    rasterLayer.format === 'jpg'
+      ? 'image/jpeg'
+      : rasterLayer.format === 'webp'
+        ? 'image/webp'
+        : 'image/png';
   const headers = new Headers({
-    'Content-Type':
-      upstream.headers.get('content-type') ??
-      (rasterLayer.format === 'jpg' ? 'image/jpeg' : 'image/png'),
+    'Content-Type': upstream.headers.get('content-type') ?? fallbackType,
     'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800'
   });
   const etag = upstream.headers.get('etag');

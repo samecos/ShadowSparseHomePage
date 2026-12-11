@@ -110,205 +110,218 @@ export function SaysFeed({ initialPosts }: { initialPosts: Post[] }) {
   }
 
   return (
-    <div className={styles.layout}>
-      <div>
-        <header className={`${styles.header} reveal`}>
-          <PageBackdrop src="/photos/photo-02.png" position="center 40%" />
-          <div>
-            <p className="eyebrow">01 · Daily notes</p>
-            <h1 className="page-title">日常说说</h1>
-            <p className="page-intro">
-              碎片一样的记录。没有主题限制，也不负责完整，只是把此刻留下来。
-            </p>
-          </div>
-          <span className={styles.headerMeta}>{stats.total} 则记录</span>
-        </header>
+    <>
+      <header className={`${styles.header} reveal`}>
+        <PageBackdrop src="/photos/photo-02.png" position="center 40%" />
+        <div>
+          <p className="eyebrow">01 · Daily notes</p>
+          <h1 className="page-title">日常说说</h1>
+          <p className="page-intro">
+            碎片一样的记录。没有主题限制，也不负责完整，只是把此刻留下来。
+          </p>
+        </div>
+        <span className={styles.headerMeta}>{stats.total} 则记录</span>
+      </header>
 
-        {admin ? (
-          <form className={`${styles.composer} reveal reveal-delay-1`} onSubmit={handlePublish}>
-            <textarea
-              className={`textarea ${styles.composerTextarea}`}
-              value={content}
-              onChange={(event) => setContent(event.target.value)}
-              placeholder="此刻想写点什么…"
-              maxLength={2000}
-            />
-
-            {images.length > 0 ? (
-              <div className={styles.previewStrip}>
-                {images.map((image) => (
-                  <span className={styles.previewItem} key={image}>
-                    <img src={image} alt="待发布图片" />
-                    <button
-                      className={styles.previewRemove}
-                      type="button"
-                      onClick={() => setImages((current) => current.filter((item) => item !== image))}
-                      aria-label="移除图片"
-                    >
-                      <CloseIcon size={12} />
-                    </button>
-                  </span>
-                ))}
-              </div>
-            ) : null}
-
-            <div className={styles.composerToolbar}>
-              <div className={styles.moodOptions}>
-                {moods.map((item) => (
-                  <button
-                    className={`chip ${mood === item ? 'chip--active' : ''}`}
-                    key={item}
-                    type="button"
-                    onClick={() => setMood(item)}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-              <input
-                className={`input ${styles.composerLocation}`}
-                value={location}
-                onChange={(event) => setLocation(event.target.value)}
-                placeholder="地点（可选）"
-                maxLength={80}
+      <div className={styles.layout}>
+        <div>
+          {admin ? (
+            <form className={`${styles.composer} reveal reveal-delay-1`} onSubmit={handlePublish}>
+              <textarea
+                className={`textarea ${styles.composerTextarea}`}
+                value={content}
+                onChange={(event) => setContent(event.target.value)}
+                placeholder="此刻想写点什么…"
+                maxLength={2000}
               />
-            </div>
 
-            <div className={styles.composerFooter}>
-              <label className={styles.uploadButton}>
-                <UploadIcon size={14} />
-                {uploading ? '上传中…' : '添加图片'}
-                <input type="file" accept="image/*" multiple onChange={handleUpload} disabled={uploading} />
-              </label>
-              <button className="btn btn--primary" type="submit" disabled={submitting || content.trim().length === 0}>
-                {submitting ? '发布中…' : '发布说说'}
-              </button>
-            </div>
-            {error ? <p className={styles.formError}>{error}</p> : null}
-          </form>
-        ) : null}
+              {images.length > 0 ? (
+                <div className={styles.previewStrip}>
+                  {images.map((image) => (
+                    <span className={styles.previewItem} key={image}>
+                      <img src={image} alt="待发布图片" />
+                      <button
+                        className={styles.previewRemove}
+                        type="button"
+                        onClick={() => setImages((current) => current.filter((item) => item !== image))}
+                        aria-label="移除图片"
+                      >
+                        <CloseIcon size={12} />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              ) : null}
 
-        <section className={styles.feed}>
-          <div className={`${styles.feedTools} reveal`}>
-            <span className={styles.feedCount}>
-              {activeMood ? `筛选：${activeMood}` : '全部记录'} · {filteredPosts.length}
-            </span>
-            {availableMoods.length > 0 ? (
-              <div className={styles.moodOptions}>
+              <div className={styles.composerToolbar}>
+                <div className={styles.moodOptions}>
+                  {moods.map((item) => (
+                    <button
+                      className={`chip ${mood === item ? 'chip--active' : ''}`}
+                      key={item}
+                      type="button"
+                      onClick={() => setMood(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+                <input
+                  className={`input ${styles.composerLocation}`}
+                  value={location}
+                  onChange={(event) => setLocation(event.target.value)}
+                  placeholder="地点（可选）"
+                  maxLength={80}
+                />
+              </div>
+
+              <div className={styles.composerFooter}>
+                <label className={styles.uploadButton}>
+                  <UploadIcon size={14} />
+                  {uploading ? '上传中…' : '添加图片'}
+                  <input type="file" accept="image/*" multiple onChange={handleUpload} disabled={uploading} />
+                </label>
+                <button className="btn btn--primary" type="submit" disabled={submitting || content.trim().length === 0}>
+                  {submitting ? '发布中…' : '发布说说'}
+                </button>
+              </div>
+              {error ? <p className={styles.formError}>{error}</p> : null}
+            </form>
+          ) : null}
+
+          <section className={styles.feed}>
+            <div className={`${styles.feedTools} reveal`}>
+              <span className={styles.feedCount}>
+                {activeMood ? `筛选：${activeMood}` : '全部记录'} · {filteredPosts.length}
+              </span>
+              {activeMood ? (
                 <button
-                  className={`chip ${activeMood === null ? 'chip--active' : ''}`}
+                  className={styles.feedReset}
                   type="button"
                   onClick={() => setActiveMood(null)}
                 >
-                  全部
+                  清除筛选
                 </button>
-                {availableMoods.map((item) => (
+              ) : null}
+              {availableMoods.length > 0 ? (
+                <div className={`${styles.moodOptions} ${styles.mobileMoodOptions}`}>
                   <button
-                    className={`chip ${activeMood === item ? 'chip--active' : ''}`}
-                    key={item}
+                    className={`chip ${activeMood === null ? 'chip--active' : ''}`}
                     type="button"
-                    onClick={() => setActiveMood(item)}
+                    onClick={() => setActiveMood(null)}
                   >
-                    {item}
+                    全部
                   </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
-
-          {filteredPosts.length === 0 ? (
-            <p className="empty">还没有记录。第一句话可以从今天开始。</p>
-          ) : (
-            filteredPosts.map((post, index) => (
-              <article
-                className={`${styles.post} reveal`}
-                key={post.id}
-                style={{ animationDelay: `${Math.min(index, 5) * 70}ms` }}
-              >
-                <div className={styles.postTime}>
-                  <strong>{formatDate(post.createdAt)}</strong>
-                  <span>{formatTime(post.createdAt)}</span>
+                  {availableMoods.map((item) => (
+                    <button
+                      className={`chip ${activeMood === item ? 'chip--active' : ''}`}
+                      key={item}
+                      type="button"
+                      onClick={() => setActiveMood(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
                 </div>
-                <div>
-                  <div className={styles.postHeader}>
-                    {post.mood ? <span className={styles.postMood}>{post.mood}</span> : null}
-                    {post.location ? <span className={styles.postLocation}>{post.location}</span> : null}
-                    {post.pinned ? <span className={styles.postLocation}>置顶</span> : null}
+              ) : null}
+            </div>
+
+            {filteredPosts.length === 0 ? (
+              <p className="empty">还没有记录。第一句话可以从今天开始。</p>
+            ) : (
+              filteredPosts.map((post, index) => (
+                <article
+                  className={`${styles.post} reveal`}
+                  key={post.id}
+                  style={{ animationDelay: `${Math.min(index, 5) * 70}ms` }}
+                >
+                  <div className={styles.postTime}>
+                    <strong>{formatDate(post.createdAt)}</strong>
+                    <span>{formatTime(post.createdAt)}</span>
                   </div>
-                  <p className={styles.postContent}>{post.content}</p>
-
-                  {post.images.length > 0 ? (
-                    <div className={styles.imageGrid} data-count={post.images.length}>
-                      {post.images.map((image) => (
-                        <a href={image} target="_blank" rel="noreferrer" key={image}>
-                          <img src={image} alt="说说配图" loading="lazy" />
-                        </a>
-                      ))}
+                  <div>
+                    <div className={styles.postHeader}>
+                      {post.mood ? <span className={styles.postMood}>{post.mood}</span> : null}
+                      {post.location ? <span className={styles.postLocation}>{post.location}</span> : null}
+                      {post.pinned ? <span className={styles.postLocation}>置顶</span> : null}
                     </div>
-                  ) : null}
+                    <p className={styles.postContent}>{post.content}</p>
 
-                  <div className={styles.postFooter}>
-                    <span>{post.visibility === 'public' ? '公开' : '仅自己可见'}</span>
-                    {admin ? (
-                      <button className={styles.postDelete} type="button" onClick={() => handleDelete(post.id)}>
-                        删除
-                      </button>
+                    {post.images.length > 0 ? (
+                      <div className={styles.imageGrid} data-count={post.images.length}>
+                        {post.images.map((image) => (
+                          <a href={image} target="_blank" rel="noreferrer" key={image}>
+                            <img src={image} alt="说说配图" loading="lazy" />
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
+
+                    {admin || post.visibility !== 'public' ? (
+                      <div className={styles.postFooter}>
+                        <span>{post.visibility === 'public' ? '公开' : '仅自己可见'}</span>
+                        {admin ? (
+                          <button className={styles.postDelete} type="button" onClick={() => handleDelete(post.id)}>
+                            删除
+                          </button>
+                        ) : null}
+                      </div>
                     ) : null}
                   </div>
-                </div>
-              </article>
-            ))
-          )}
-        </section>
-      </div>
-
-      <aside className={`${styles.aside} reveal reveal-delay-2`}>
-        <div>
-          <h2 className={styles.asideTitle}>About</h2>
-          <p>
-            这里沿用了轻博客的节奏：短、即时、允许不完整。图片会保持低饱和，让文字始终是主角。
-          </p>
+                </article>
+              ))
+            )}
+          </section>
         </div>
 
-        <div>
-          <h2 className={styles.asideTitle}>Archive</h2>
-          <dl className={styles.stats}>
-            <div className={styles.stat}>
-              <dt>说说</dt>
-              <dd>{stats.total}</dd>
-            </div>
-            <div className={styles.stat}>
-              <dt>照片</dt>
-              <dd>{stats.photoCount}</dd>
-            </div>
-            <div className={styles.stat}>
-              <dt>记录天数</dt>
-              <dd>{stats.days}</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div>
-          <h2 className={styles.asideTitle}>Mood</h2>
-          <div className={styles.archiveLinks}>
-            <button type="button" data-active={activeMood === null} onClick={() => setActiveMood(null)}>
-              <span>全部</span>
-              <span>{posts.length}</span>
-            </button>
-            {availableMoods.map((item) => (
-              <button
-                key={item}
-                type="button"
-                data-active={activeMood === item}
-                onClick={() => setActiveMood(item)}
-              >
-                <span>{item}</span>
-                <span>{posts.filter((post) => post.mood === item).length}</span>
-              </button>
-            ))}
+        <aside className={`${styles.aside} reveal reveal-delay-2`}>
+          <div>
+            <h2 className={styles.asideTitle}>About</h2>
+            <p>
+              这里沿用了轻博客的节奏：短、即时、允许不完整。图片会保持低饱和，让文字始终是主角。
+            </p>
           </div>
-        </div>
-      </aside>
-    </div>
+
+          <div>
+            <h2 className={styles.asideTitle}>Archive</h2>
+            <dl className={styles.stats}>
+              <div className={styles.stat}>
+                <dt>说说</dt>
+                <dd>{stats.total}</dd>
+              </div>
+              <div className={styles.stat}>
+                <dt>照片</dt>
+                <dd>{stats.photoCount}</dd>
+              </div>
+              <div className={styles.stat}>
+                <dt>记录天数</dt>
+                <dd>{stats.days}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <h2 className={styles.asideTitle}>Mood</h2>
+            <div className={styles.archiveLinks}>
+              <button type="button" data-active={activeMood === null} onClick={() => setActiveMood(null)}>
+                <span>全部</span>
+                <span>{posts.length}</span>
+              </button>
+              {availableMoods.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  data-active={activeMood === item}
+                  onClick={() => setActiveMood(item)}
+                >
+                  <span>{item}</span>
+                  <span>{posts.filter((post) => post.mood === item).length}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
   );
 }

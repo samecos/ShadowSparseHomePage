@@ -1,14 +1,20 @@
+.heroWrap {
+  position: relative;
+  isolation: isolate;
+}
+
 .back {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font-size: 12px;
   letter-spacing: 0.04em;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px;
+  text-shadow: 0 0 12px rgba(245, 246, 245, 0.9);
   transition:
     color 0.3s var(--ease),
     background-size 0.35s var(--ease);
@@ -29,13 +35,11 @@
 }
 
 .hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 0.52fr);
   gap: 56px;
   align-items: end;
-  margin-top: 42px;
+  margin-top: 32px;
   padding-bottom: 38px;
   border-bottom: 1px solid var(--line-strong);
 }
@@ -43,10 +47,10 @@
 .heroTitle {
   margin: 18px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(42px, 7vw, 82px);
+  font-size: clamp(38px, 6vw, 72px);
   font-weight: 400;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.1;
 }
 
 .heroSubtitle {
@@ -59,10 +63,11 @@
 
 .summary {
   padding-left: 26px;
-  border-left: 1px solid var(--line);
-  color: var(--ink-soft);
+  border-left: 1px solid var(--line-strong);
+  color: var(--ink);
   font-size: 13px;
   line-height: 1.9;
+  text-shadow: 0 0 14px rgba(245, 246, 245, 0.85);
 }
 
 .summary p {
@@ -210,12 +215,15 @@
 
 .sectionMedia {
   margin: 0;
+}
+
+.sectionFrame {
   overflow: hidden;
   border: 1px solid var(--line-strong);
   background: var(--paper-deep);
 }
 
-.sectionMedia img {
+.sectionFrame img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -225,7 +233,7 @@
     filter 0.9s var(--ease);
 }
 
-.sectionMedia:hover img {
+.sectionMedia:hover .sectionFrame img {
   transform: scale(1.045);
   filter: saturate(0.88) contrast(1.02);
 }

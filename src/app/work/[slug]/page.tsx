@@ -32,26 +32,28 @@ export default async function WorkCasePage({ params }: PageProps) {
   return (
     <main className="main">
       <div className="shell">
-        <Link className={styles.back} href="/work">
-          <span className={styles.backArrow}>
-            <ArrowRight size={13} style={{ transform: 'rotate(180deg)' }} />
-          </span>
-          返回工作列表
-        </Link>
-
-        <header className={`${styles.hero} reveal`}>
+        <div className={`${styles.heroWrap} reveal`}>
           <PageBackdrop src="/photos/photo-10.png" position="center 45%" />
-          <div>
-            <p className="eyebrow">
-              {work.year} · {work.client ?? '个人项目'}
-            </p>
-            <h1 className={styles.heroTitle}>{work.title}</h1>
-            <p className={styles.heroSubtitle}>{work.subtitle}</p>
-          </div>
-          <aside className={styles.summary}>
-            <p>{work.summary}</p>
-          </aside>
-        </header>
+          <Link className={styles.back} href="/work">
+            <span className={styles.backArrow}>
+              <ArrowRight size={13} style={{ transform: 'rotate(180deg)' }} />
+            </span>
+            返回工作列表
+          </Link>
+
+          <header className={styles.hero}>
+            <div>
+              <p className="eyebrow">
+                {work.year} · {work.client ?? '个人项目'}
+              </p>
+              <h1 className={styles.heroTitle}>{work.title}</h1>
+              <p className={styles.heroSubtitle}>{work.subtitle}</p>
+            </div>
+            <aside className={styles.summary}>
+              <p>{work.summary}</p>
+            </aside>
+          </header>
+        </div>
 
         <figure className={`${styles.cover} reveal reveal-delay-1`}>
           <img src={work.cover} alt={`${work.title} 项目封面`} />
@@ -102,7 +104,9 @@ export default async function WorkCasePage({ params }: PageProps) {
             </div>
             {section.image ? (
               <figure className={styles.sectionMedia}>
-                <img src={section.image} alt={section.heading} loading="lazy" />
+                <div className={styles.sectionFrame}>
+                  <img src={section.image} alt={section.heading} loading="lazy" />
+                </div>
                 {section.caption ? <figcaption className={styles.sectionCaption}>{section.caption}</figcaption> : null}
               </figure>
             ) : (

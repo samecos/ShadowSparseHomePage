@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowUpRight } from '@/components/icons';
 import { readCollection } from '@/lib/storage';
 import type { Collectible } from '@/lib/types';
 import { PageBackdrop } from '@/components/site/page-backdrop';
@@ -33,8 +35,14 @@ export default async function CollectionPage() {
           </div>
 
           <aside className={styles.agentPanel}>
-            <span className={styles.agentPanelTitle}>HERMES</span>
-            <p>个人收藏 Agent · 支持 API、MCP 与 SKILL 三种接管方式。</p>
+            <div className={styles.agentPanelTop}>
+              <span className={styles.agentPanelTitle}>HERMES · CURATOR</span>
+              <Link className="btn btn--small" href="/collection/hermes">
+                工作台
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+            <p>所有内容先进入收件箱，由 HERMES 去重、摘要并归位，支持 API、MCP 与 SKILL 接入。</p>
           </aside>
         </header>
 

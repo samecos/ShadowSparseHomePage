@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import 'leaflet/dist/leaflet.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import './fonts.css';
 import './globals.css';
 import { SealFilter } from '@/components/site/seal';
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f6f7f8',
+  themeColor: '#f5f6f5',
   colorScheme: 'light'
 };
 

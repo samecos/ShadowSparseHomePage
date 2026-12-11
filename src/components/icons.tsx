@@ -155,3 +155,92 @@ export function RestoreIcon({ size = 15, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function PlayIcon({ size = 15, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props, fill: 'currentColor', stroke: 'none' })}>
+      <path d="M7.5 5.2v13.6L19 12 7.5 5.2Z" />
+    </svg>
+  );
+}
+
+export function PauseIcon({ size = 15, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props, fill: 'currentColor', stroke: 'none' })}>
+      <rect x="6.5" y="5" width="3.8" height="14" rx="1" />
+      <rect x="13.7" y="5" width="3.8" height="14" rx="1" />
+    </svg>
+  );
+}
+
+export function SkipBackIcon({ size = 14, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props, fill: 'currentColor', stroke: 'none' })}>
+      <rect x="5.5" y="5.5" width="2.3" height="13" rx="0.8" />
+      <path d="M18.5 5.8v12.4L9 12l9.5-6.2Z" />
+    </svg>
+  );
+}
+
+export function SkipForwardIcon({ size = 14, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props, fill: 'currentColor', stroke: 'none' })}>
+      <rect x="16.2" y="5.5" width="2.3" height="13" rx="0.8" />
+      <path d="M5.5 5.8v12.4L15 12 5.5 5.8Z" />
+    </svg>
+  );
+}
+
+export function HomeIcon({ size = 15, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props })}>
+      <path d="m3.5 10.5 8.5-7 8.5 7" />
+      <path d="M6 9.5V20h12V9.5" />
+      <path d="M10 20v-5.5h4V20" />
+    </svg>
+  );
+}
+
+export function MinusIcon({ size = 15, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props })}>
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+export function CopyIcon({ size = 13, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props })}>
+      <rect x="9" y="9" width="10" height="10" rx="1.5" />
+      <path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15" />
+    </svg>
+  );
+}
+
+export function EditIcon({ size = 14, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props })}>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+  );
+}
+
+export function EyeIcon({ size = 14, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props })}>
+      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="2.7" />
+    </svg>
+  );
+}
+
+export function CameraViewIcon({ size = 14, ...props }: IconProps) {
+  return (
+    <svg {...base({ size, ...props })}>
+      <path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.3-2h5l1.3 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z" />
+      <circle cx="12" cy="12.5" r="3" />
+    </svg>
+  );
+}
