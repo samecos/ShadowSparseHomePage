@@ -42,6 +42,12 @@ npm run mcp
 | `move_map_photo` | 移动地图照片坐标 |
 | `upload_media` | 上传本地图片或 PDF |
 | `daily_digest` | 获取收件箱摘要与策展上下文 |
+| `list_trips` | 读取旅行；Bearer Token 可读取私密计划 |
+| `get_trip` | 读取一条旅行的完整计划与记录 |
+| `create_trip` | 创建一条默认私密的旅行计划 |
+| `update_trip` | 更新旅行计划、清单、预订、记录或回顾草稿 |
+| `delete_trip` | 删除旅行及其附件，调用前必须确认目标 |
+| `upload_trip_attachment` | 上传旅行媒体或私有预订文件 |
 
 ## 资源
 

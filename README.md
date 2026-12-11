@@ -11,7 +11,7 @@
 
 - **01 · 日常说说** —— 参考轻博客的时间流，支持心情、地点、图片和置顶。
 - **02 · 照片** —— 比照 iCloud 相册的图库体验：按时间、人物、地区自动分类，密度缩放、多选整理、收藏、灯箱与信息补写；上传时自动读取 EXIF 的拍摄时间与 GPS，并按坐标归入城市。
-- **03 · 地图故事** —— 照片落在真实坐标上，可以拖动照片、编辑文字标注、添加或删除照片。
+- **03 · 地图故事** —— 照片落在真实坐标上，三维地形可倾俯旋转、自动巡航；登录后台后可以拖动照片、编辑文字标注、添加或删除照片，一组地点还可以编成带序号和攻略的导览专题。
 - **04 · 工作展示** —— 项目列表 + 独立子页面，包含角色、指标和完整案例叙事。
 - **05 · 有趣的搜集** —— 由 HERMES 通过 API / MCP / SKILL 接管：先入收件箱，再去重、摘要、打标签和归位。
 - **06 · 旅行** —— 以提前规划为主，集中管理行程、清单和私有预订材料，并为途中记录与旅行回顾留出位置。
@@ -54,13 +54,16 @@ node -e "console.log(require('crypto').randomBytes(8).toString('hex'))"
 
 ## <img src="docs/readme/sprout.svg" width="20" alt="" /> 地图底图
 
-地图组件使用 [MapTiler Cloud](https://cloud.maptiler.com/)：
+地图组件基于 [MapLibre GL](https://maplibre.org/)，底图来自 [MapTiler Cloud](https://cloud.maptiler.com/)：
 
-- 默认加载 `satellite-v4` 鸟瞰卫星影像，地图上方可切换 `base-v4`（Base 地图）
-- 按 MapTiler 官方 Leaflet 接入方式使用 512px 瓦片（`tileSize: 512` + `zoomOffset: -1`）
+- 三种底图在地图上方随时切换：`topo-v2`（山海地形，代码默认）、`satellite-v4`（卫星影像）、`base-v4`（素雅底图，叠加晕渲）；实际默认由 `NEXT_PUBLIC_MAP_DEFAULT_LAYER` 决定
+- 3D 地形来自 MapTiler 的 `terrain-rgb-v2` 高程瓦片，地图故事和旅行详情可在 2D / 3D 之间切换
+- 地图故事、旅行详情和相册「地区」视图共用 `src/lib/map3d.ts` 里的同一套样式
 - Key 不直接暴露给浏览器：浏览器不允许 JavaScript 自定义 `User-Agent`，因此瓦片统一通过
-  `/api/map-tiles/*` 服务端代理请求，并由代理发送你在 MapTiler 控制台配置的
-  `Allowed user-agent header`
+  `/api/map-tiles/{layer}/{z}/{x}/{y}` 服务端代理请求（`layer` 为 `topo`、`satellite`、`base` 或 `terrain`），
+  并由代理发送你在 MapTiler 控制台配置的 `Allowed user-agent header`
+- MapLibre 的 worker 由 `npm run setup:map` 从 `node_modules` 拷贝到 `public/map/maplibre-gl-worker.js`，
+  升级 `maplibre-gl` 后需要重新执行
 
 <details>
 <summary><b>配置与注意事项</b></summary>
@@ -74,11 +77,13 @@ MAPTILER_USER_AGENT=personal-homepage-maptiler/1.0
 
 - `MAPTILER_USER_AGENT` 必须和 MapTiler 控制台 API key 的
   **Allowed user-agent header** 字段完全一致（区分大小写）。
-- 如果 key 同时启用了 **Allowed HTTP origins**，代理会把当前页面的 `Referer` 转发给 MapTiler；此时需要把
-  `http://localhost:3000`、生产域名等实际访问地址都加入该列表（两者是 AND 关系）。
-- 默认底图可通过 `NEXT_PUBLIC_MAP_DEFAULT_LAYER=base` 改为 Base 地图；页面上方仍然可以手动切换。
-- 如需使用自己在 MapTiler 创建的地图样式，可额外配置 `MAPTILER_SATELLITE_MAP_ID` 与
-  `MAPTILER_BASE_MAP_ID`。
+- 如果 key 同时启用了 **Allowed HTTP origins**，代理会把当前页面的 `Referer` 转发给 MapTiler（没有
+  `Referer` 时回退到 `NEXT_PUBLIC_SITE_URL`）；此时需要把 `http://localhost:3000`、生产域名等实际访问地址
+  都加入该列表（两者是 AND 关系）。
+- 默认底图可通过 `NEXT_PUBLIC_MAP_DEFAULT_LAYER=topo|satellite|base` 调整（不填时为 `topo`）；
+  页面上方仍然可以手动切换。
+- 如需使用自己在 MapTiler 创建的地图样式，可额外配置 `MAPTILER_SATELLITE_MAP_ID`、`MAPTILER_TOPO_MAP_ID`、
+  `MAPTILER_BASE_MAP_ID`，以及地形瓦片 `MAPTILER_TERRAIN_TILESET_ID`。
 
 </details>
 
@@ -96,11 +101,11 @@ MAPTILER_USER_AGENT=personal-homepage-maptiler/1.0
 | `data/map-stories.json` | 地图故事 |
 | `data/works.json` | 工作展示 |
 | `data/collectibles.json` | 有趣的搜集 |
-| `data/trips.json` | 旅行行程 |
-| `data/trip-attachments.json` | 旅行附件元数据；文件存储在私有目录，不进入公开资源 |
+| `data/trips.json` | 旅行行程，含私密计划，默认被 `.gitignore` 忽略 |
+| `data/trip-attachments.json` | 旅行附件元数据，默认被 `.gitignore` 忽略；文件存储在 `data/private-uploads/`，不进入公开资源 |
 | `public/uploads/` | 上传文件（默认被 `.gitignore` 忽略） |
 
-数据层集中在 `src/lib/storage.ts`，未来可以平滑替换为 SQLite、Postgres 或对象存储。
+数据层集中在 `src/lib/storage.ts`，未来可以平滑替换为 SQLite、Postgres 或对象存储。设置 `HOMEPAGE_DATA_DIR` 可以把 JSON 集合和私有附件改到别的目录；公开上传仍写入 `public/uploads`，行政区划表仍从项目根目录的 `data/admin-regions.json` 读取。
 
 ## <img src="docs/readme/sprout.svg" width="20" alt="" /> HERMES 接入
 
@@ -165,19 +170,25 @@ npm run mcp
 | `npm run generate:media` | 重新生成占位抽象图 |
 | `npm run build:regions` | 重建行政区划边界数据 |
 | `npm run setup:faces` | 拷贝人脸识别模型到 `public/models/` |
+| `npm run setup:map` | 拷贝 MapLibre worker 到 `public/map/` |
 
 ## <img src="docs/readme/sprout.svg" width="20" alt="" /> 目录结构
 
 ```text
 src/
-  app/                  Next.js 页面与 API
+  app/                  Next.js 页面与 API；[adminSlug] 是隐藏的后台入口
   components/           导航、图标、地图、相册等共享组件
-  lib/                  类型、存储、鉴权、校验、地区反查与人脸聚类
-data/                   JSON 数据
+  lib/                  类型、存储、鉴权、校验、地区反查、人脸聚类与 MapLibre 样式
+scripts/                构建、占位图与资源拷贝脚本
+data/                   JSON 数据与私有附件
 mcp/                    MCP Server
 agent/                  Hermes 身份、SKILL 与机器清单
-docs/                   API 与 MCP 文档
-public/photos/          抽象占位图，可直接替换为自己的照片
+docs/                   API、MCP、设计规范与设计稿
+public/
+  photos/               抽象占位图，可直接替换为自己的照片
+  fonts/                自托管思源宋体
+  map/                  MapLibre worker 与导览叠加层
+  models/face-api/      人脸识别模型
 ```
 
 ## <img src="docs/readme/sprout.svg" width="20" alt="" /> 部署提醒
@@ -186,6 +197,7 @@ public/photos/          抽象占位图，可直接替换为自己的照片
 - `public/uploads` 在无状态平台上同样需要替换为 S3、R2 或 OSS。
 - 生产环境必须修改 `HOMEPAGE_ADMIN_TOKEN`、`HOMEPAGE_SESSION_SECRET`、`HOMEPAGE_ADMIN_SLUG` 和 `HERMES_API_TOKEN`。
 - `HOMEPAGE_ADMIN_SLUG` 只配置在服务端，不会出现在前端构建或页面链接中。
+- 升级 `maplibre-gl` 或 `@vladmandic/face-api` 后，部署前重新执行 `npm run setup:map` / `npm run setup:faces`。
 
 ---
 
