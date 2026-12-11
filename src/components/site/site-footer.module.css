@@ -1,8 +1,51 @@
 .footer {
-  padding: 54px 0 44px;
-  border-top: 1px solid var(--line);
+  position: relative;
+  padding-bottom: 44px;
   color: var(--ink-faint);
   font-size: 12px;
+}
+
+/* 远山与题跋：山水在左，题字在右，像一幅手卷的收尾 */
+/* 高度与山脊坐标系同比例（2400 : 220）；窄屏时保持 140px，SVG 会自动裁掉两侧 */
+.landscape {
+  position: relative;
+  height: clamp(140px, 9.17vw, 220px);
+}
+
+.landscape > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.colophon {
+  position: absolute;
+  top: 10px;
+  right: max(28px, calc((100% - var(--shell)) / 2));
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.colophonPoem {
+  margin: 0;
+  writing-mode: vertical-rl;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  line-height: 1.7;
+}
+
+.colophonSource {
+  margin: 0;
+  padding-top: 0.2em;
+  writing-mode: vertical-rl;
+  color: var(--ink-faint);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  line-height: 1;
 }
 
 .inner {
@@ -10,6 +53,7 @@
   grid-template-columns: 1.4fr 1fr 1fr auto;
   gap: 32px;
   align-items: start;
+  padding-top: 30px;
 }
 
 .identity p {
@@ -23,6 +67,7 @@
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 400;
+  letter-spacing: 0.08em;
 }
 
 .columnTitle {
@@ -123,6 +168,22 @@
 
   .buttons {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .landscape {
+    height: 124px;
+  }
+
+  .colophon {
+    top: 8px;
+    right: 18px;
+    gap: 10px;
+  }
+
+  .colophonPoem {
+    font-size: 12px;
   }
 }
 

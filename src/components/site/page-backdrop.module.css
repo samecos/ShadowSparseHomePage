@@ -60,6 +60,34 @@
   content: '';
 }
 
+/* 首页首屏：照片只留气氛，左下角与底部留白更集中，题字所在的水面几乎不压白 */
+.ink .image {
+  opacity: 0.8;
+  filter: saturate(0.6);
+}
+
+.ink::after {
+  background:
+    radial-gradient(
+      ellipse 64% 62% at 8% 100%,
+      rgba(246, 247, 248, 0.94),
+      rgba(246, 247, 248, 0) 72%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(246, 247, 248, 0.46),
+      rgba(246, 247, 248, 0.04) 28%,
+      rgba(246, 247, 248, 0.5) 64%,
+      var(--paper) 92%
+    ),
+    linear-gradient(
+      to right,
+      rgba(246, 247, 248, 0.5),
+      rgba(246, 247, 248, 0) 48%
+    );
+  content: '';
+}
+
 @media (max-width: 720px) {
   .backdrop {
     top: calc(-1 * (var(--header-height) + 40px));
@@ -83,6 +111,21 @@
         to right,
         rgba(246, 247, 248, 0.35),
         rgba(246, 247, 248, 0.1)
+      );
+  }
+
+  .ink .image {
+    opacity: 0.68;
+  }
+
+  .ink::after {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(246, 247, 248, 0.5),
+        rgba(246, 247, 248, 0.2) 26%,
+        rgba(246, 247, 248, 0.72) 58%,
+        var(--paper) 88%
       );
   }
 }

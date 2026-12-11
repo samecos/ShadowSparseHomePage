@@ -65,9 +65,10 @@
 
 .brandText strong {
   overflow: hidden;
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.1em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -129,14 +130,22 @@
   color: var(--accent-deep);
 }
 
-.navLink:hover::after {
+.navLink:hover:not(.navLinkActive)::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
+/* 当前页用一枚朱点标记，取自古籍句读的朱笔 */
 .navLinkActive::after {
-  background: var(--ink);
-  transform: scaleX(1);
+  top: auto;
+  right: auto;
+  bottom: -1px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--seal);
+  transform: translateX(-50%);
 }
 
 .agent {
@@ -196,10 +205,8 @@
     display: none;
   }
 
-  .navLinkActive {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .navLinkActive::after {
+    display: block;
   }
 
   .agent {

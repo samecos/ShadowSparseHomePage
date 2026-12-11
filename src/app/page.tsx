@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ArrowUpRight } from '@/components/icons';
 import { IntroRitual } from '@/components/site/intro-ritual';
 import { PageBackdrop } from '@/components/site/page-backdrop';
-import { formatDate } from '@/lib/format';
+import { Seal } from '@/components/site/seal';
+import { formatDate, formatLunarYear } from '@/lib/format';
 import { site } from '@/lib/site';
 import { readCollection } from '@/lib/storage';
 import type { Collectible, MapStory, Photo, Post, Trip, Work } from '@/lib/types';
@@ -46,6 +47,7 @@ export default async function HomePage() {
     (item) => item.createdAt
   );
   const currentYear = new Date().getFullYear();
+  const lunarYear = formatLunarYear(new Date());
   const latestPost = publicPosts.find((post) => firstImage(post.images)) ?? publicPosts[0];
   const latestStory = publicStories[0];
   const latestCollection =
@@ -103,17 +105,24 @@ export default async function HomePage() {
       <IntroRitual />
       <div className="shell">
         <section className={`${styles.hero} reveal`}>
-          <PageBackdrop src="/photos/photo-01.png" />
+          <PageBackdrop src="/photos/photo-01.png" wash="ink" />
           <div className={styles.heroMain}>
-            <p className={`eyebrow ${styles.heroEyebrow}`}>Personal index · {currentYear}</p>
-            <h1 className={`display ${styles.heroTitle}`}>
+            <h1 className={styles.heroTitle}>
               把日常整理成
               <br />
               <em>一处安静的地方。</em>
             </h1>
+            <p className={styles.heroSign}>
+              <span className={styles.heroSignText}>
+                {lunarYear ? `${lunarYear}年　` : ''}
+                {site.name}
+              </span>
+              <Seal size={30}>渡</Seal>
+            </p>
           </div>
 
           <div className={styles.heroIntro}>
+            <p className={`eyebrow ${styles.heroEyebrow}`}>Personal index · {currentYear}</p>
             <p className={styles.heroLead}>{site.intro}</p>
             <div className={styles.heroMeta}>
               <span>{site.location}</span>
@@ -139,24 +148,28 @@ export default async function HomePage() {
         </section>
 
         <section className={`${styles.section} reveal reveal-delay-1`}>
-          <div className="section-head">
+          <div className={`section-head ${styles.sectionHead}`}>
             <h2 className="section-head__title">目录</h2>
-            <span className="section-head__meta">06 ENTRIES</span>
+            <span className="section-head__meta">
+              {String(modules.length).padStart(2, '0')} ENTRIES
+            </span>
           </div>
-          <div className={styles.indexRows}>
-            {modules.map((item) => (
-              <Link className={styles.indexRow} key={item.href} href={item.href}>
-                <span className={styles.indexNum}>{item.index}</span>
-                <div>
-                  <h3 className={styles.indexTitle}>{item.title}</h3>
-                  <p className={styles.indexDesc}>{item.description}</p>
-                </div>
-                <span className={styles.indexMeta}>{item.count}</span>
-                <span className={styles.indexArrow}>
-                  <ArrowUpRight size={20} />
-                </span>
-              </Link>
-            ))}
+          <div className={styles.indexFrame}>
+            <div className={styles.indexRows}>
+              {modules.map((item) => (
+                <Link className={styles.indexRow} key={item.href} href={item.href}>
+                  <span className={styles.indexNum}>{item.index}</span>
+                  <div className={styles.indexBody}>
+                    <h3 className={styles.indexTitle}>{item.title}</h3>
+                    <p className={styles.indexDesc}>{item.description}</p>
+                  </div>
+                  <span className={styles.indexMeta}>{item.count}</span>
+                  <span className={styles.indexArrow}>
+                    <ArrowUpRight size={20} />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

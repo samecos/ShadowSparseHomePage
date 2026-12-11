@@ -39,6 +39,23 @@ export function formatDateTime(value: string | Date) {
   return `${formatDate(value)} ${formatTime(value)}`;
 }
 
+/** 农历干支纪年，例如 2026 年返回「丙午」。运行环境不支持时返回空字符串。 */
+export function formatLunarYear(value: string | Date) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  try {
+    const formatter = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', {
+      year: 'numeric',
+      timeZone: 'Asia/Shanghai'
+    });
+    // yearName（干支）存在于运行时，但 TypeScript 的 Intl 类型定义里没有这个分段名
+    const parts = formatter.formatToParts(date);
+    return parts.find((part) => (part.type as string) === 'yearName')?.value ?? '';
+  } catch {
+    return '';
+  }
+}
+
 export function compactNumber(value: number) {
   return new Intl.NumberFormat('zh-CN', { notation: 'compact' }).format(value);
 }

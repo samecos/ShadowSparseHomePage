@@ -1,11 +1,26 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import { ArrowUpRight } from '@/components/icons';
+import { InkLandscape } from './ink-landscape';
+import { Seal } from './seal';
 import styles from './site-footer.module.css';
 
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
+      <div className={styles.landscape}>
+        <InkLandscape />
+        <div className={styles.colophon}>
+          <p className={styles.colophonPoem}>
+            疏影横斜水清浅
+            <br />
+            暗香浮动月黄昏
+          </p>
+          <p className={styles.colophonSource}>林逋《山园小梅》</p>
+          <Seal size={22}>疏</Seal>
+        </div>
+      </div>
+
       <div className={`${styles.inner} shell`}>
         <div className={styles.identity}>
           <strong>{site.name}</strong>

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import 'leaflet/dist/leaflet.css';
+import './fonts.css';
 import './globals.css';
+import { SealFilter } from '@/components/site/seal';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { site } from '@/lib/site';
@@ -42,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="zh-CN" data-scroll-behavior="smooth">
       <body>
+        <SealFilter />
         <SiteHeader />
         {children}
         <SiteFooter />
